@@ -11,17 +11,16 @@ interface Props {
   image?: string;
 }
 
-// TODO(copy): set your product's default title/description.
 const {
-  title = "Sizeus — a short, benefit-led tagline.",
+  title = "SizeChart — everyone's sizes, one shared record.",
   description =
-    "One or two sentences describing what your product does and who it's for. This is the default meta description; override it per page via the `description` prop.",
+    "Record clothing and shoe sizes for your family or team once, and have them at hand whenever you shop. SizeChart shares one per-Space model with the Sneat.app platform — same sign-in, same people, same history.",
   image = "/og.png",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
-const siteName = "Sizeus";
+const siteName = "SizeChart";
 ---
 
 <!doctype html>

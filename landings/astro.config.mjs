@@ -4,10 +4,10 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO(hosting): set this to your real apex domain (e.g. https://myproduct.com).
-  // Used for canonical URLs, Open Graph URLs, and the generated sitemap.
+  // Apex domain of the standalone SizeChart product. Used for canonical URLs,
+  // Open Graph URLs, and the generated sitemap.
   // Custom domain: no repo-name base path needed.
-  site: "https://example.com",
+  site: "https://sizechart.app",
   output: "static",
   outDir: "./dist",
   integrations: [sitemap()],

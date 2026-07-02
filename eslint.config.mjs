@@ -7,6 +7,8 @@ export default [
   {
     ignores: [
       '**/dist',
+      // Astro-generated type stubs in landings/ (untracked build output).
+      '**/.astro',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
     ],

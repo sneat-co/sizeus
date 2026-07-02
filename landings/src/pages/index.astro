@@ -2,20 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 
-// TODO(copy): replace all placeholder copy below with your product's messaging.
-// This is a generic, working skeleton — see surpriseless.com / requoter.app for
-// real, fleshed-out examples built from the same components.
+// Landing for the standalone SizeChart product (sizechart.app). Same app,
+// same per-Space model and Sneat auth as the sizeus extension inside Sneat.app.
 
 const steps = [
-  { icon: "1️⃣", title: "First step", text: "Describe the first thing a user does." },
-  { icon: "2️⃣", title: "Second step", text: "Describe the second thing a user does." },
-  { icon: "3️⃣", title: "Third step", text: "Describe the third thing a user does." },
-  { icon: "4️⃣", title: "Fourth step", text: "Describe the payoff." },
+  { icon: "1️⃣", title: "Sign in with Sneat", text: "One account across sizechart.app and Sneat.app — no new signup." },
+  { icon: "2️⃣", title: "Pick a person", text: "Family members and teammates come from your Space — no separate people list." },
+  { icon: "3️⃣", title: "Record a size", text: "Footwear, clothing and more, with the date and an optional note." },
+  { icon: "4️⃣", title: "Shop with confidence", text: "Current sizes at a glance, full history and kit sheets when you need them." },
 ];
 
 const why = [
-  { icon: "⏱️", title: "Save time" },
-  { icon: "💸", title: "Save money" },
+  { icon: "⏱️", title: "Sizes at hand when shopping" },
+  { icon: "🔁", title: "One record, every Sneat app" },
   { icon: "🔒", title: "You own your data" },
 ];
 ---
@@ -24,18 +23,19 @@ const why = [
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <h1>A clear, benefit-led <span class="accent">headline.</span></h1>
+      <h1>SizeChart — everyone's sizes, <span class="accent">one shared record.</span></h1>
       <p class="lede">
-        One or two sentences that explain the promise of your product in plain
-        language — what changes for the user, stated as an outcome.
+        Record clothing and shoe sizes for your family or team once, and have
+        them at hand whenever you shop. The same record — with its full history
+        — shows up here and inside Sneat.app.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="/login">Get started free</a>
+        <a class="btn btn-primary" href="/login">Open SizeChart</a>
         <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
       </div>
 
-      <p class="microcopy">✨ A few trust signals · 🔒 Privacy-first · 🆓 Free to start</p>
+      <p class="microcopy">✨ One Sneat account · 🔒 Privacy-first · 🆓 Free to start</p>
     </div>
   </section>
 
@@ -44,7 +44,7 @@ const why = [
     <div class="container">
       <div class="text-center section-head">
         <p class="eyebrow">How it works</p>
-        <h2>Three or four simple steps</h2>
+        <h2>Four simple steps</h2>
       </div>
       <div class="grid grid-4">
         {steps.map((s) => (
@@ -68,18 +68,20 @@ const why = [
 
       <div class="grid grid-2 featured">
         <ServiceCard
-          icon="✅"
-          title="A live capability"
-          examples="Describe a thing the product does today. Use status='live' and an href to drive the primary action."
+          icon="📏"
+          title="Sizes with history and hints"
+          examples="Record footwear and clothing sizes per person, see the current value at a glance, expand the dated history, and get indicative EU/UK/US conversion hints."
           status="live"
           href="/login"
           cta="Try it"
         />
         <ServiceCard
-          icon="🧩"
-          title="Something on the roadmap"
-          examples="Describe a capability that's coming soon. Use status='soon' to show a 'Coming soon' pill."
-          status="soon"
+          icon="📋"
+          title="Team kit sheets"
+          examples="A space-wide matrix of members by size type, exportable as a CSV kit sheet — handy for team orders and school uniforms."
+          status="live"
+          href="/login"
+          cta="Open the matrix"
         />
       </div>
     </div>
@@ -89,8 +91,8 @@ const why = [
   <section id="why" class="section">
     <div class="container">
       <div class="text-center section-head">
-        <p class="eyebrow">Why us</p>
-        <h2>The reasons to choose this</h2>
+        <p class="eyebrow">Why SizeChart</p>
+        <h2>One model, every surface</h2>
       </div>
       <div class="grid grid-3 why">
         {why.map((w) => (
@@ -106,9 +108,9 @@ const why = [
   <!-- Final CTA -->
   <section class="section cta-band">
     <div class="container text-center">
-      <h2>A closing call to action</h2>
-      <p>One line that removes the last bit of friction — it's free, fast, private, etc.</p>
-      <a class="btn btn-primary" href="/login">Get started free</a>
+      <h2>Never guess a size again</h2>
+      <p>Free to start, one Sneat sign-in, and your data stays yours.</p>
+      <a class="btn btn-primary" href="/login">Open SizeChart</a>
     </div>
   </section>
 </BaseLayout>
