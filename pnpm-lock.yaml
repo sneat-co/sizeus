@@ -122,6 +122,9 @@ importers:
       '@sneat/random':
         specifier: 0.0.4
         version: 0.0.4(@angular/common@21.2.9(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2))(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))
+      '@sneat/sizeus-contract':
+        specifier: file:../sizeus-contract
+        version: file:../sizeus-contract
       '@sneat/space-components':
         specifier: 0.9.0
         version: 0.9.0(@angular/common@21.2.9(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2))(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(@ionic/angular@8.8.6(0a9b76cd9bc4601e385662289c29b800))
@@ -4209,6 +4212,9 @@ packages:
     peerDependencies:
       '@angular/common': '>=12.0.0'
       '@angular/core': '>=12.0.0'
+
+  '@sneat/sizeus-contract@file:../sizeus-contract':
+    resolution: {directory: ../sizeus-contract, type: directory}
 
   '@sneat/space-components@0.9.0':
     resolution: {integrity: sha512-3YoQatciHGTExemKdmSrf5e/Wrt9oqV+dZOkCXYH64AnekZDfvpqdJjqRl2al1mrB9MjPbF0jXU6onQTqZyMdA==}
@@ -15297,6 +15303,8 @@ snapshots:
       '@angular/common': 21.2.9(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2)
       '@angular/core': 21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0)
       tslib: 2.3.1
+
+  '@sneat/sizeus-contract@file:../sizeus-contract': {}
 
   '@sneat/space-components@0.9.0(@angular/common@21.2.9(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2))(@angular/core@21.2.9(@angular/compiler@21.2.9)(rxjs@7.8.2)(zone.js@0.16.0))(@ionic/angular@8.8.6(0a9b76cd9bc4601e385662289c29b800))':
     dependencies:

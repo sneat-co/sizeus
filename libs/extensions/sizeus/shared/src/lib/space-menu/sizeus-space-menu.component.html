@@ -29,6 +29,19 @@
     </ion-select>
   </ion-item>
 
+  <!-- Sizes of the selected space's contacts (the sizeus aspect). -->
+  <ion-item
+    tappable
+    [routerLink]="spacePageUrl('sizes')"
+    routerDirection="root"
+    [disabled]="$disabled()"
+    (click)="closeMenu()"
+    data-testid="menu-sizes"
+  >
+    <ion-icon name="resize-outline" slot="start" />
+    <ion-label>Sizes</ion-label>
+  </ion-item>
+
   <!-- Lists of the selected space. -->
   <ion-item
     tappable

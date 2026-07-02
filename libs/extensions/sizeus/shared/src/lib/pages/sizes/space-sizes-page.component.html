@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar color="light" class="with-back-button with-end-buttons">
+    <ion-buttons slot="start">
+      <ion-back-button [text]="null" [defaultHref]="$defaultBackUrl()" />
+    </ion-buttons>
+    <ion-title>📏 Sizes</ion-title>
+    <ion-buttons slot="end">
+      <ion-menu-button menu="mainMenu" />
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cardy">
+  @if ($error()) {
+    <ion-card>
+      <ion-item lines="none">
+        <ion-label color="danger">{{ $error() }}</ion-label>
+      </ion-item>
+    </ion-card>
+  }
+
+  <ion-card>
+    <ion-item-divider color="light">
+      <ion-label>Contacts with recorded sizes</ion-label>
+    </ion-item-divider>
+    <ion-list>
+      @for (contact of $contacts() || []; track contact.contactID) {
+        <ion-item
+          button
+          detail="true"
+          [routerLink]="contactSizesUrl(contact.contactID)"
+          data-testid="sizes-contact-row"
+        >
+          <ion-icon slot="start" color="medium" name="person-outline" />
+          <ion-label>{{ contact.contactID }}</ion-label>
+          <ion-badge slot="end" color="light">
+            {{ contact.sizeTypeCount }}
+            {{ contact.sizeTypeCount === 1 ? 'size type' : 'size types' }}
+          </ion-badge>
+        </ion-item>
+      } @empty {
+        <ion-item lines="none">
+          @if ($contacts()) {
+            <ion-label color="medium">No sizes recorded yet.</ion-label>
+          } @else {
+            <ion-label color="medium">Loading&hellip;</ion-label>
+          }
+        </ion-item>
+      }
+    </ion-list>
+  </ion-card>
+
+  <!-- Interim entry until the contactus members directory is wired into this
+       standalone app: open the Sizes view of any contact by its ID. -->
+  <ion-card>
+    <ion-item-divider color="light">
+      <ion-label>Open a contact's sizes</ion-label>
+    </ion-item-divider>
+    <ion-item>
+      <ion-input
+        label="Contact ID"
+        labelPlacement="stacked"
+        placeholder="e.g. emma"
+        [formControl]="contactID"
+        (keyup.enter)="openContact()"
+        data-testid="open-contact-id-input"
+      />
+      <ion-button
+        slot="end"
+        fill="outline"
+        [disabled]="!contactID.value.trim()"
+        (click)="openContact()"
+        data-testid="open-contact-sizes"
+      >
+        Open
+      </ion-button>
+    </ion-item>
+  </ion-card>
+</ion-content>

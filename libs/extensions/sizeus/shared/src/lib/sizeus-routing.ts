@@ -22,6 +22,26 @@ export const sizeusRoutes: Route[] = [
         (m) => m.ListPageComponent,
       ),
   },
+  {
+    // Space-level Sizes overview: the contacts that have recorded sizes.
+    // Entry: the space side menu's "Sizes" item.
+    path: 'sizes',
+    data: { title: 'Sizes' },
+    loadComponent: () =>
+      import('./pages/sizes/space-sizes-page.component').then(
+        (m) => m.SpaceSizesPageComponent,
+      ),
+  },
+  {
+    // The contact Sizes aspect: current values at a glance, expandable dated
+    // history, and in-place recording. Entry: the space Sizes overview.
+    path: 'contact/:contactID/sizes',
+    data: { title: 'Contact sizes' },
+    loadComponent: () =>
+      import('./pages/sizes/contact-sizes-page.component').then(
+        (m) => m.ContactSizesPageComponent,
+      ),
+  },
   // {   // TODO: How not to list dynamic components in routes?
   // 	path: 'new-list-dialog',
   // 	loadChildren: () => import('./pages/lists/new-list-dialog.module')

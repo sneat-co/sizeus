@@ -1,0 +1,136 @@
+<ion-card>
+  <ion-item-divider color="light">
+    <ion-label>Record a size</ion-label>
+  </ion-item-divider>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <!-- Size type from the catalog, grouped by category. -->
+    <ion-item>
+      <ion-select
+        label="Category"
+        interface="popover"
+        formControlName="category"
+        data-testid="size-category-select"
+      >
+        @for (category of categories; track category) {
+          <ion-select-option [value]="category">
+            {{ categoryTitles[category] }}
+          </ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-select
+        label="Size type"
+        interface="popover"
+        placeholder="Choose a size type"
+        formControlName="sizeTypeID"
+        data-testid="size-type-select"
+      >
+        @for (sizeType of $sizeTypes(); track sizeType.id) {
+          <ion-select-option [value]="sizeType.id">
+            {{ sizeType.title }}
+          </ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    @if (sizeTypeID.touched && sizeTypeID.invalid) {
+      <ion-item lines="none">
+        <ion-label color="danger">Size type is required</ion-label>
+      </ion-item>
+    }
+
+    <!-- Value + system are one unit: the value is stored verbatim in the
+         declared system, so keep the two controls adjacent. -->
+    <ion-item>
+      <ion-input
+        label="Value"
+        labelPlacement="stacked"
+        [placeholder]="
+          $selectedType()?.valueKind === 'alpha' ? 'e.g. M' : 'e.g. 33'
+        "
+        [attr.inputmode]="
+          $selectedType()?.valueKind === 'alpha' ? 'text' : 'decimal'
+        "
+        formControlName="value"
+        data-testid="size-value-input"
+      />
+    </ion-item>
+    @if (value.touched && value.invalid) {
+      <ion-item lines="none">
+        <ion-label color="danger">Value is required</ion-label>
+      </ion-item>
+    }
+    <ion-item>
+      <ion-select
+        label="System"
+        interface="popover"
+        placeholder="Choose a system"
+        formControlName="system"
+        data-testid="size-system-select"
+      >
+        @for (
+          system of $selectedType()?.applicableSystems || [];
+          track system
+        ) {
+          <ion-select-option [value]="system">{{ system }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    @if (system.touched && system.invalid) {
+      <ion-item lines="none">
+        <ion-label color="danger">System is required</ion-label>
+      </ion-item>
+    }
+
+    <ion-item>
+      <ion-input
+        label="Effective date"
+        labelPlacement="stacked"
+        type="date"
+        formControlName="effectiveDate"
+        data-testid="size-effective-date-input"
+      />
+    </ion-item>
+    @if (effectiveDate.touched && effectiveDate.invalid) {
+      <ion-item lines="none">
+        <ion-label color="danger">
+          Effective date is required (YYYY-MM-DD)
+        </ion-label>
+      </ion-item>
+    }
+
+    <ion-item>
+      <ion-textarea
+        label="Note"
+        labelPlacement="stacked"
+        auto-grow="true"
+        placeholder="e.g. runs small, size up"
+        formControlName="note"
+        data-testid="size-note-input"
+      />
+    </ion-item>
+    <ion-item>
+      <ion-input
+        label="Preferred brand"
+        labelPlacement="stacked"
+        placeholder="e.g. prefers Geox"
+        formControlName="preferredBrandNote"
+        data-testid="size-preferred-brand-input"
+      />
+    </ion-item>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      class="ion-margin"
+      [disabled]="$submitting() || (form.touched && form.invalid)"
+      data-testid="record-size-submit"
+    >
+      @if ($submitting()) {
+        <ion-spinner name="lines-small" class="ion-margin-end" />
+      }
+      Record size
+    </ion-button>
+  </form>
+</ion-card>
