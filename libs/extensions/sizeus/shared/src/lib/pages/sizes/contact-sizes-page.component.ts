@@ -21,6 +21,7 @@ import {
   IonLabel,
   IonList,
   IonMenuButton,
+  IonNote,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular/standalone';
@@ -61,6 +62,7 @@ import { RecordSizeFormComponent } from './record-size-form.component';
     IonLabel,
     IonList,
     IonMenuButton,
+    IonNote,
     IonTitle,
     IonToolbar,
     RecordSizeFormComponent,

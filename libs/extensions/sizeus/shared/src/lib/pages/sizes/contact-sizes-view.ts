@@ -1,9 +1,11 @@
 import { ISizeRecordItem } from '@sneat/extension-sizeus-contract';
 import {
+  conversionHint,
   currentSizeRecord,
   ISizeTypeCatalog,
   ISizeTypeEntry,
   MVP_SIZE_TYPE_CATALOG,
+  SizeSystem,
   SizeTypeCategory,
 } from '@sneat/sizeus-contract';
 
@@ -20,6 +22,46 @@ export const SIZE_TYPE_CATEGORY_TITLES: Readonly<
   'sport-kit': 'Sport kits',
 };
 
+// One indicative cross-system equivalent for a recorded value, rendered
+// beside it — never persisted. Per AC conversion-hint-labelled-approximate
+// this is ALWAYS shown labelled approximate by the caller; `conversionHints`
+// below only ever returns pairs `conversionHint()` deemed reliable.
+export interface IConversionHint {
+  readonly system: SizeSystem;
+  readonly value: string;
+}
+
+// Render-time-only indicative equivalents of (sizeTypeID, system, value) in
+// every OTHER system the catalog lists as applicable for that size type.
+// Delegates entirely to `conversionHint()` from @sneat/sizeus-contract (Task
+// 3's conversion tables) — no local conversion logic or tables here. A
+// target system is included only when `conversionHint` returns non-null
+// (reliable pair, value in range); unknown types, same-system, unlisted or
+// unreliable pairs, and out-of-range values are silently skipped, per "where
+// no reliable mapping exists for a pair, no hint is shown".
+export function conversionHints(
+  sizeTypeID: string,
+  system: SizeSystem,
+  value: string,
+  catalog: ISizeTypeCatalog = MVP_SIZE_TYPE_CATALOG,
+): readonly IConversionHint[] {
+  const entry = sizeTypeEntry(sizeTypeID, catalog);
+  if (!entry) {
+    return [];
+  }
+  const hints: IConversionHint[] = [];
+  for (const targetSystem of entry.applicableSystems) {
+    if (targetSystem === system) {
+      continue;
+    }
+    const hint = conversionHint(sizeTypeID, system, value, targetSystem);
+    if (hint) {
+      hints.push({ system: targetSystem, value: hint });
+    }
+  }
+  return hints;
+}
+
 // One at-a-glance row of the contact Sizes view: a size type that has records,
 // its CURRENT record (per the shared currentSizeRecord() rule; undefined only
 // when every record of the type is future-dated) and the full dated history,
@@ -30,6 +72,10 @@ export interface IContactSizeTypeGroup {
   // catalog the UI build doesn't know yet (open catalog by design).
   readonly title: string;
   readonly current?: ISizeRecordItem;
+  // Indicative equivalents of `current`'s value in other applicable systems —
+  // render-time only, empty when no reliable mapping exists. Empty (not
+  // absent) when `current` is undefined.
+  readonly currentHints: readonly IConversionHint[];
   readonly history: readonly ISizeRecordItem[];
 }
 
@@ -131,6 +177,9 @@ export function groupContactSizes(
         sizeTypeID,
         title: sizeTypeEntry(sizeTypeID, catalog)?.title || sizeTypeID,
         current: ofType.find((item) => item.record === current),
+        currentHints: current
+          ? conversionHints(sizeTypeID, current.system, current.value, catalog)
+          : [],
         history: [...ofType].sort(byMostRecent),
       };
     });

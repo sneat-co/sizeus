@@ -47,6 +47,15 @@
               <h2>{{ group.title }}</h2>
               @if (group.current) {
                 <p>as of {{ group.current.record.effectiveDate }}</p>
+                @if (group.currentHints.length) {
+                  <p data-testid="conversion-hint">
+                    @for (hint of group.currentHints; track hint.system) {
+                      <ion-note class="hint">
+                        &approx; {{ hint.system }} {{ hint.value }} (approx.)
+                      </ion-note>
+                    }
+                  </p>
+                }
               } @else {
                 <p>future-dated records only</p>
               }

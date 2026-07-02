@@ -1,5 +1,6 @@
 import { ISizeRecordItem } from '@sneat/extension-sizeus-contract';
 import {
+  conversionHints,
   groupContactSizes,
   sizeTypeEntry,
   summarizeSpaceSizesByContact,
@@ -38,6 +39,46 @@ describe('sizeTypeEntry', () => {
   });
   it('returns undefined for a type unknown to this build of the catalog', () => {
     expect(sizeTypeEntry('ski-boots')).toBeUndefined();
+  });
+});
+
+describe('conversionHints', () => {
+  it('returns a hint for every reliable pair applicable to the size type', () => {
+    // Verifies: sizeus#ac:conversion-hint-labelled-approximate
+    // Adult footwear EU->UK and EU->US are both reliable; JP/Mondopoint are
+    // applicable systems on the catalog entry but have no conversion table,
+    // so they never appear here — `conversionHint()` returns null for them.
+    expect(conversionHints('footwear-adult', 'EU', '42')).toEqual([
+      { system: 'UK', value: '8' },
+      { system: 'US', value: '9' },
+    ]);
+  });
+
+  it('omits a target system when the pair is flagged unreliable, even though a row value exists', () => {
+    // Kids EU->UK is reliable; kids EU->US is deliberately unreliable, so only
+    // the UK hint is returned even though the catalog lists US as applicable.
+    expect(conversionHints('footwear-kids', 'EU', '28')).toEqual([
+      { system: 'UK', value: '10' },
+    ]);
+  });
+
+  it('returns no hints for a value out of the conversion table range', () => {
+    expect(conversionHints('footwear-adult', 'EU', '33')).toEqual([]);
+  });
+
+  it('returns no hints for a size type with no conversion table at all', () => {
+    expect(conversionHints('height', 'cm', '134')).toEqual([]);
+  });
+
+  it('returns no hints for a size type unknown to this build of the catalog', () => {
+    expect(conversionHints('ski-boots', 'EU', '42')).toEqual([]);
+  });
+
+  it('does not mutate the input value', () => {
+    const value = '42';
+    const copy = value.slice();
+    conversionHints('footwear-adult', 'EU', value);
+    expect(value).toBe(copy);
   });
 });
 
@@ -104,6 +145,42 @@ describe('groupContactSizes', () => {
 
   it('returns an empty list for no records', () => {
     expect(groupContactSizes([], today)).toEqual([]);
+  });
+
+  it('resolves currentHints for the current record via conversionHint', () => {
+    // Verifies: sizeus#ac:conversion-hint-labelled-approximate
+    const groups = groupContactSizes(
+      [item('a', 'footwear-adult', '42', '2026-06-01')],
+      today,
+    );
+    expect(groups[0].current?.record.value).toBe('42');
+    expect(groups[0].currentHints).toEqual([
+      { system: 'UK', value: '8' },
+      { system: 'US', value: '9' },
+    ]);
+    // The record itself is untouched — hints are render-time only, never
+    // written back onto the stored record.
+    expect(Object.keys(groups[0].current?.record ?? {})).not.toContain(
+      'hints',
+    );
+  });
+
+  it('leaves currentHints empty when no reliable mapping exists for the recorded value', () => {
+    const groups = groupContactSizes(
+      [item('a', 'footwear-kids', '33', '2026-06-01')],
+      today,
+    );
+    expect(groups[0].current?.record.value).toBe('33');
+    expect(groups[0].currentHints).toEqual([]);
+  });
+
+  it('leaves currentHints empty when the size type has no current record yet', () => {
+    const groups = groupContactSizes(
+      [item('a', 'footwear-adult', '42', '2199-01-01')],
+      today,
+    );
+    expect(groups[0].current).toBeUndefined();
+    expect(groups[0].currentHints).toEqual([]);
   });
 });
 

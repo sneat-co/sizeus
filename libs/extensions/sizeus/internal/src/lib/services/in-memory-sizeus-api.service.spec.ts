@@ -43,6 +43,33 @@ describe('InMemorySizeusApiService', () => {
     });
   });
 
+  it('stores and returns the record exactly as recorded, with no conversion hint fields injected', async () => {
+    // Verifies: sizeus#ac:conversion-hint-labelled-approximate
+    // footwear-adult EU 42 has reliable UK/US conversion hints, but those are
+    // render-time only (see contact-sizes-view.conversionHints) — the API
+    // layer must never mutate the stored/returned record to carry them.
+    const created = await firstValueFrom(
+      service.createSizeRecord(
+        createRequest({ sizeTypeID: 'footwear-adult', value: '42' }),
+      ),
+    );
+    expect(created.record.value).toBe('42');
+    expect(created.record.system).toBe('EU');
+    expect(Object.keys(created.record).sort()).toEqual(
+      ['contactID', 'sizeTypeID', 'value', 'system', 'effectiveDate', 'createdAt'].sort(),
+    );
+
+    const read = await firstValueFrom(
+      service.getContactSizes('family1', 'emma'),
+    );
+    expect(read).toHaveLength(1);
+    expect(read[0].record.value).toBe('42');
+    expect(read[0].record.system).toBe('EU');
+    expect(Object.keys(read[0].record).sort()).toEqual(
+      ['contactID', 'sizeTypeID', 'value', 'system', 'effectiveDate', 'createdAt'].sort(),
+    );
+  });
+
   it('omits empty optional notes instead of storing empty strings', async () => {
     const item = await firstValueFrom(
       service.createSizeRecord(createRequest()),

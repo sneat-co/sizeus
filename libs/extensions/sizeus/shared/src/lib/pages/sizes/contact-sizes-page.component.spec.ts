@@ -111,6 +111,42 @@ describe('ContactSizesPageComponent', () => {
     expect(rows[0].textContent).toContain('as of 2026-06-01');
   });
 
+  it('shows an approximate conversion hint beside the current value for a reliable pair', () => {
+    // Verifies: sizeus#ac:conversion-hint-labelled-approximate
+    api.items = [recordItem('a', 'footwear-adult', '42', '2026-06-01')];
+    const fixture = TestBed.createComponent(ContactSizesPageComponent);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+
+    const row = host.querySelector(
+      '[data-testid="size-type-row"]',
+    ) as HTMLElement;
+    expect(row.textContent).toContain('EU');
+    const hint = host.querySelector('[data-testid="conversion-hint"]');
+    expect(hint?.textContent).toContain('UK 8');
+    expect(hint?.textContent).toContain('approx.');
+    expect(hint?.textContent).toContain('US 9');
+    // The stored record is untouched by rendering the hint.
+    expect(api.items[0].record.value).toBe('42');
+    expect(api.items[0].record.system).toBe('EU');
+  });
+
+  it('shows no conversion hint when no reliable mapping exists for the recorded value', () => {
+    // Verifies: sizeus#ac:conversion-hint-labelled-approximate
+    // footwear-kids EU 33 is out of the conversion table's range — no hint.
+    api.items = [recordItem('a', 'footwear-kids', '33', '2026-06-01')];
+    const fixture = TestBed.createComponent(ContactSizesPageComponent);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+
+    expect(
+      host.querySelector('[data-testid="current-size"]')?.textContent
+        ?.replace(/\s+/g, ' ')
+        .trim(),
+    ).toBe('EU 33');
+    expect(host.querySelector('[data-testid="conversion-hint"]')).toBeNull();
+  });
+
   it('shows the empty state once loaded with no records', () => {
     const fixture = TestBed.createComponent(ContactSizesPageComponent);
     fixture.detectChanges();
