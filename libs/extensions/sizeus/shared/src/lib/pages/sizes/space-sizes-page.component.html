@@ -74,6 +74,45 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Kit-sheet CSV export (AC kit-sheet-csv-export): size-type
+           selection for the matrix's columns, all selected by default;
+           export happens entirely client-side (Blob download), nothing is
+           sent to the API as part of it. -->
+      <ion-item-divider color="light">
+        <ion-label>Export kit sheet (CSV)</ion-label>
+      </ion-item-divider>
+      @for (column of $matrix().columns; track column.sizeTypeID) {
+        <ion-item lines="none">
+          <ion-checkbox
+            labelPlacement="end"
+            justify="start"
+            [checked]="isSizeTypeSelected(column.sizeTypeID)"
+            (ionChange)="
+              toggleSizeTypeSelection(
+                column.sizeTypeID,
+                $event.detail.checked
+              )
+            "
+            [attr.data-testid]="
+              'kit-sheet-type-checkbox-' + column.sizeTypeID
+            "
+          >
+            {{ column.title }}
+          </ion-checkbox>
+        </ion-item>
+      }
+      <ion-item lines="none">
+        <ion-button
+          slot="end"
+          fill="outline"
+          [disabled]="!$selectedSizeTypeIDs().length"
+          (click)="exportCsv()"
+          data-testid="kit-sheet-export-button"
+        >
+          Export CSV
+        </ion-button>
+      </ion-item>
     } @else {
       <ion-item lines="none">
         @if ($items()) {

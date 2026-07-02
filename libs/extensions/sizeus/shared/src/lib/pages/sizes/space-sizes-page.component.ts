@@ -13,6 +13,7 @@ import {
   IonButton,
   IonButtons,
   IonCard,
+  IonCheckbox,
   IonContent,
   IonHeader,
   IonIcon,
@@ -30,6 +31,7 @@ import {
   SIZEUS_API_SERVICE,
 } from '@sneat/extension-sizeus-contract';
 import { buildSpaceSizesMatrix, todayISO } from './contact-sizes-view';
+import { buildKitSheetCsv, kitSheetCsvFilename } from './kit-sheet-csv';
 
 // Space-level Sizes overview — the entry screen of the Sizes aspect:
 //
@@ -54,6 +56,7 @@ import { buildSpaceSizesMatrix, todayISO } from './contact-sizes-view';
     IonButton,
     IonButtons,
     IonCard,
+    IonCheckbox,
     IonContent,
     IonHeader,
     IonIcon,
@@ -90,6 +93,20 @@ export class SpaceSizesPageComponent implements ViewWillEnter {
 
   protected readonly $matrix = computed(() =>
     buildSpaceSizesMatrix(this.$items() || [], todayISO()),
+  );
+
+  // Kit-sheet CSV export (AC kit-sheet-csv-export): size-type selection for
+  // the matrix's columns, all selected by default. Tracking DEselections
+  // (rather than selections) means a newly-appeared column (e.g. after a
+  // reload picks up a size type recorded elsewhere) starts selected without
+  // extra wiring.
+  protected readonly $deselectedSizeTypeIDs = signal<ReadonlySet<string>>(
+    new Set(),
+  );
+  protected readonly $selectedSizeTypeIDs = computed(() =>
+    this.$matrix()
+      .columns.map((column) => column.sizeTypeID)
+      .filter((sizeTypeID) => !this.$deselectedSizeTypeIDs().has(sizeTypeID)),
   );
 
   protected readonly $defaultBackUrl = computed(
@@ -149,5 +166,46 @@ export class SpaceSizesPageComponent implements ViewWillEnter {
     this.router
       .navigateByUrl(this.contactSizesUrl(contactID))
       .catch(console.error);
+  }
+
+  protected isSizeTypeSelected(sizeTypeID: string): boolean {
+    return !this.$deselectedSizeTypeIDs().has(sizeTypeID);
+  }
+
+  protected toggleSizeTypeSelection(
+    sizeTypeID: string,
+    selected: boolean,
+  ): void {
+    this.$deselectedSizeTypeIDs.update((deselected) => {
+      const next = new Set(deselected);
+      if (selected) {
+        next.delete(sizeTypeID);
+      } else {
+        next.add(sizeTypeID);
+      }
+      return next;
+    });
+  }
+
+  // Client-side kit-sheet CSV download — per AC kit-sheet-csv-export nothing
+  // is sent to or stored via the API service as part of exporting; the
+  // matrix already loaded for this page is serialized in-browser and handed
+  // to the user as a Blob download.
+  protected exportCsv(): void {
+    const csv = buildKitSheetCsv(this.$matrix(), this.$selectedSizeTypeIDs());
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    // Appended to (and removed from) the DOM around the click: some browsers
+    // don't reliably fire a download from a detached anchor's click().
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = kitSheetCsvFilename(this.$spaceID());
+    document.body.appendChild(anchor);
+    try {
+      anchor.click();
+    } finally {
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }
   }
 }
