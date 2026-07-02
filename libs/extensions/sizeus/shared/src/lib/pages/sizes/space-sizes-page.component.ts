@@ -7,10 +7,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   IonBackButton,
-  IonBadge,
   IonButton,
   IonButtons,
   IonCard,
@@ -21,32 +20,37 @@ import {
   IonItem,
   IonItemDivider,
   IonLabel,
-  IonList,
   IonMenuButton,
   IonTitle,
   IonToolbar,
+  ViewWillEnter,
 } from '@ionic/angular/standalone';
-import { SIZEUS_API_SERVICE } from '@sneat/extension-sizeus-contract';
-import { summarizeSpaceSizesByContact } from './contact-sizes-view';
+import {
+  ISizeRecordItem,
+  SIZEUS_API_SERVICE,
+} from '@sneat/extension-sizeus-contract';
+import { buildSpaceSizesMatrix, todayISO } from './contact-sizes-view';
 
 // Space-level Sizes overview — the entry screen of the Sizes aspect:
 //
 //   entry: the space side menu's "Sizes" item.
-//   exit:  a contact row (or the open-by-ID affordance) -> that contact's
+//   exit:  a matrix row (or the open-by-ID affordance) -> that contact's
 //          Sizes view (contact/:contactID/sizes); back -> the space's lists.
 //
-// It lists the contacts that have recorded sizes (mirrors the backend's
-// GetSpaceSizes). Until the contactus members directory is wired into this
-// standalone app, a contact with no records yet is reachable via the
-// open-by-contact-ID affordance below.
+// Team-kit view (AC space-matrix-shows-current-values): member contacts
+// (rows) by size types in use across the space (columns), each cell that
+// member's CURRENT value, empty where they have no record of that type. It
+// mirrors the backend's GetSpaceSizes. Until the contactus members directory
+// is wired into this standalone app, rows are the contacts who already have
+// at least one record (same limitation as before); a contact with no
+// records yet is reachable via the open-by-contact-ID affordance below.
 @Component({
   selector: 'sizeus-space-sizes-page',
   templateUrl: './space-sizes-page.component.html',
+  styleUrl: './space-sizes-page.component.scss',
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     IonBackButton,
-    IonBadge,
     IonButton,
     IonButtons,
     IonCard,
@@ -57,14 +61,13 @@ import { summarizeSpaceSizesByContact } from './contact-sizes-view';
     IonItem,
     IonItemDivider,
     IonLabel,
-    IonList,
     IonMenuButton,
     IonTitle,
     IonToolbar,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SpaceSizesPageComponent {
+export class SpaceSizesPageComponent implements ViewWillEnter {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(SIZEUS_API_SERVICE);
@@ -79,10 +82,15 @@ export class SpaceSizesPageComponent {
     () => this.$paramMap().get('spaceID') || '',
   );
 
-  protected readonly $contacts = signal<
-    readonly { contactID: string; sizeTypeCount: number }[] | undefined
-  >(undefined);
+  // undefined = not loaded yet (loading); [] = loaded and empty.
+  protected readonly $items = signal<readonly ISizeRecordItem[] | undefined>(
+    undefined,
+  );
   protected readonly $error = signal<string | undefined>(undefined);
+
+  protected readonly $matrix = computed(() =>
+    buildSpaceSizesMatrix(this.$items() || [], todayISO()),
+  );
 
   protected readonly $defaultBackUrl = computed(
     () => `/space/${this.$spaceType()}/${this.$spaceID()}/lists`,
@@ -93,26 +101,44 @@ export class SpaceSizesPageComponent {
   });
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe(() => {
-      const spaceID = this.$spaceID();
-      if (!spaceID) {
-        return;
-      }
-      this.api.getSpaceSizes(spaceID).subscribe({
-        next: (items) => {
-          this.$contacts.set(summarizeSpaceSizesByContact(items));
-          this.$error.set(undefined);
-        },
-        error: (err) => {
-          console.error('Failed to load space sizes', err);
-          this.$error.set('Failed to load sizes. Please try again.');
-        },
-      });
+    this.route.paramMap
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.reload());
+  }
+
+  // Ionic keeps this page alive in the router outlet's stack while a contact
+  // Sizes view is on top; on back-navigation the cached instance is
+  // re-activated WITHOUT a paramMap re-emission, so refresh here to pick up
+  // sizes recorded on the contact screen in the meantime.
+  public ionViewWillEnter(): void {
+    this.reload();
+  }
+
+  private reload(): void {
+    const spaceID = this.$spaceID();
+    if (!spaceID) {
+      return;
+    }
+    this.api.getSpaceSizes(spaceID).subscribe({
+      next: (items) => {
+        this.$items.set(items);
+        this.$error.set(undefined);
+      },
+      error: (err) => {
+        console.error('Failed to load space sizes', err);
+        this.$error.set('Failed to load sizes. Please try again.');
+      },
     });
   }
 
   protected contactSizesUrl(contactID: string): string {
     return `/space/${this.$spaceType()}/${this.$spaceID()}/contact/${contactID}/sizes`;
+  }
+
+  protected openContactRow(contactID: string): void {
+    this.router
+      .navigateByUrl(this.contactSizesUrl(contactID))
+      .catch(console.error);
   }
 
   protected openContact(): void {

@@ -19,35 +19,70 @@
     </ion-card>
   }
 
-  <ion-card>
+  <ion-card data-testid="sizes-matrix-card">
     <ion-item-divider color="light">
-      <ion-label>Contacts with recorded sizes</ion-label>
+      <ion-label>Team kit — sizes by member</ion-label>
     </ion-item-divider>
-    <ion-list>
-      @for (contact of $contacts() || []; track contact.contactID) {
-        <ion-item
-          button
-          detail="true"
-          [routerLink]="contactSizesUrl(contact.contactID)"
-          data-testid="sizes-contact-row"
-        >
-          <ion-icon slot="start" color="medium" name="person-outline" />
-          <ion-label>{{ contact.contactID }}</ion-label>
-          <ion-badge slot="end" color="light">
-            {{ contact.sizeTypeCount }}
-            {{ contact.sizeTypeCount === 1 ? 'size type' : 'size types' }}
-          </ion-badge>
-        </ion-item>
-      } @empty {
-        <ion-item lines="none">
-          @if ($contacts()) {
-            <ion-label color="medium">No sizes recorded yet.</ion-label>
-          } @else {
-            <ion-label color="medium">Loading&hellip;</ion-label>
-          }
-        </ion-item>
-      }
-    </ion-list>
+    @if ($matrix().rows.length && $matrix().columns.length) {
+      <div class="sizes-matrix-scroll">
+        <table class="sizes-matrix" data-testid="sizes-matrix">
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              @for (column of $matrix().columns; track column.sizeTypeID) {
+                <th scope="col">{{ column.title }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of $matrix().rows; track row.contactID) {
+              <tr
+                (click)="openContactRow(row.contactID)"
+                data-testid="sizes-matrix-row"
+              >
+                <th scope="row">
+                  <button
+                    type="button"
+                    class="matrix-row-link"
+                    (click)="
+                      $event.stopPropagation(); openContactRow(row.contactID)
+                    "
+                    data-testid="sizes-matrix-row-link"
+                  >
+                    {{ row.contactID }}
+                  </button>
+                </th>
+                @for (cell of row.cells; track $index) {
+                  <td data-testid="sizes-matrix-cell">
+                    @if (cell) {
+                      <span data-testid="sizes-matrix-value">
+                        {{ cell.record.system }} {{ cell.record.value }}
+                      </span>
+                    } @else {
+                      <span
+                        class="empty-cell"
+                        data-testid="sizes-matrix-empty-cell"
+                      >
+                        <span aria-hidden="true">&mdash;</span>
+                        <span class="visually-hidden">No record</span>
+                      </span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <ion-item lines="none">
+        @if ($items()) {
+          <ion-label color="medium">No sizes recorded yet.</ion-label>
+        } @else {
+          <ion-label color="medium">Loading&hellip;</ion-label>
+        }
+      </ion-item>
+    }
   </ion-card>
 
   <!-- Interim entry until the contactus members directory is wired into this

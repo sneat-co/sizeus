@@ -124,7 +124,7 @@ test('space Sizes overview opens a contact Sizes view by contact ID', async ({
 }) => {
   await page.goto('/space/family/e2e-family/sizes');
 
-  await expect(page.getByText('Contacts with recorded sizes')).toBeVisible();
+  await expect(page.getByText('Team kit — sizes by member')).toBeVisible();
 
   await page.getByTestId('open-contact-id-input').locator('input').fill('emma');
   await page.getByTestId('open-contact-sizes').click();

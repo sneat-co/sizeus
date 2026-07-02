@@ -111,6 +111,89 @@ export function summarizeSpaceSizesByContact(
     }));
 }
 
+// One column of the space-level Sizes matrix: a size type with at least one
+// record from any member of the space.
+export interface ISpaceSizesMatrixColumn {
+  readonly sizeTypeID: string;
+  // Catalog title; falls back to the raw sizeTypeID, same rule as
+  // IContactSizeTypeGroup.title above.
+  readonly title: string;
+}
+
+// One row of the space-level Sizes matrix: a member contact, with one cell
+// per `matrix.columns` entry (same order, same index) — that member's
+// CURRENT record for the column's size type, or undefined when they have no
+// record of that type ("empty cell, not an error" per
+// AC space-matrix-shows-current-values).
+export interface ISpaceSizesMatrixRow {
+  readonly contactID: string;
+  readonly cells: readonly (ISizeRecordItem | undefined)[];
+}
+
+export interface ISpaceSizesMatrix {
+  readonly columns: readonly ISpaceSizesMatrixColumn[];
+  readonly rows: readonly ISpaceSizesMatrixRow[];
+}
+
+function catalogPositionOf(
+  sizeTypeID: string,
+  catalog: ISizeTypeCatalog,
+): number {
+  const i = catalog.sizeTypes.findIndex((entry) => entry.id === sizeTypeID);
+  return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+}
+
+// Builds the space-level Sizes matrix: member contacts (rows, from the
+// space's recorded items — same source `summarizeSpaceSizesByContact` reads,
+// per AC space-matrix-shows-current-values) by size types in use across the
+// space (columns), each cell the CURRENT value for that member/type (per the
+// shared currentSizeRecord() rule), or undefined when the member has no
+// record of that type. Rows are ordered by contact ID, columns by catalog
+// position (unknown types last, alphabetical), both for a stable view.
+export function buildSpaceSizesMatrix(
+  items: readonly ISizeRecordItem[],
+  today: string,
+  catalog: ISizeTypeCatalog = MVP_SIZE_TYPE_CATALOG,
+): ISpaceSizesMatrix {
+  const sizeTypeIDs = [
+    ...new Set(items.map((item) => item.record.sizeTypeID)),
+  ].sort((a, b) => {
+    const byCatalog =
+      catalogPositionOf(a, catalog) - catalogPositionOf(b, catalog);
+    return byCatalog || (a < b ? -1 : a > b ? 1 : 0);
+  });
+  const columns: ISpaceSizesMatrixColumn[] = sizeTypeIDs.map((sizeTypeID) => ({
+    sizeTypeID,
+    title: sizeTypeEntry(sizeTypeID, catalog)?.title || sizeTypeID,
+  }));
+
+  const contactIDs = [
+    ...new Set(items.map((item) => item.record.contactID)),
+  ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  const rows: ISpaceSizesMatrixRow[] = contactIDs.map((contactID) => {
+    const ofContact = items.filter(
+      (item) => item.record.contactID === contactID,
+    );
+    const cells = columns.map((column) => {
+      const ofType = ofContact.filter(
+        (item) => item.record.sizeTypeID === column.sizeTypeID,
+      );
+      if (!ofType.length) {
+        return undefined;
+      }
+      const current = currentSizeRecord(
+        ofType.map((item) => item.record),
+        today,
+      );
+      return ofType.find((item) => item.record === current);
+    });
+    return { contactID, cells };
+  });
+
+  return { columns, rows };
+}
+
 export function todayISO(date: Date = new Date()): string {
   // Local date, not UTC: "today" for the person recording the size.
   const y = date.getFullYear();

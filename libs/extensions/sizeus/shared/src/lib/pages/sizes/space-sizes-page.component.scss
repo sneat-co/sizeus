@@ -1,0 +1,65 @@
+// The space Sizes team-kit matrix: member contacts (rows) by size types in
+// use (columns). Wrapped in a horizontally-scrolling container since the
+// column count is open-ended (one per size type in use across the space).
+.sizes-matrix-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sizes-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+
+  th,
+  td {
+    padding: 0.5em 0.75em;
+    text-align: start;
+    border-bottom: 1px solid var(--ion-color-light-shade, #d7d8da);
+  }
+
+  thead th {
+    color: var(--ion-color-medium);
+    font-weight: 600;
+  }
+
+  tbody tr {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ion-color-light, #f4f5f8);
+    }
+  }
+}
+
+// The member-name cell's real interactive element (see frontend-ux
+// standards: a plain (click) on a non-interactive element like <tr> isn't
+// keyboard-operable, so the accessible entry point is this button).
+.matrix-row-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--ion-color-primary);
+  cursor: pointer;
+}
+
+// Empty cell: a member with no record for that size type — visually subtle,
+// never mistaken for a recorded value (AC space-matrix-shows-current-values:
+// "empty cell, not an error").
+.empty-cell {
+  color: var(--ion-color-medium);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

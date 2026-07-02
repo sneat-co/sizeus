@@ -1,5 +1,6 @@
 import { ISizeRecordItem } from '@sneat/extension-sizeus-contract';
 import {
+  buildSpaceSizesMatrix,
   conversionHints,
   groupContactSizes,
   sizeTypeEntry,
@@ -14,10 +15,11 @@ const item = (
   effectiveDate: string,
   createdAt = '2026-01-01T00:00:00Z',
   system = 'EU',
+  contactID = 'emma',
 ): ISizeRecordItem => ({
   id,
   record: {
-    contactID: 'emma',
+    contactID,
     sizeTypeID,
     value,
     system,
@@ -160,9 +162,7 @@ describe('groupContactSizes', () => {
     ]);
     // The record itself is untouched — hints are render-time only, never
     // written back onto the stored record.
-    expect(Object.keys(groups[0].current?.record ?? {})).not.toContain(
-      'hints',
-    );
+    expect(Object.keys(groups[0].current?.record ?? {})).not.toContain('hints');
   });
 
   it('leaves currentHints empty when no reliable mapping exists for the recorded value', () => {
@@ -206,5 +206,119 @@ describe('summarizeSpaceSizesByContact', () => {
 
   it('returns an empty list for a space with no records', () => {
     expect(summarizeSpaceSizesByContact([])).toEqual([]);
+  });
+});
+
+describe('buildSpaceSizesMatrix', () => {
+  // Verifies: sizeus#ac:space-matrix-shows-current-values
+  const today = '2026-07-02';
+
+  it('builds one row per member and one column per size type in use across the space', () => {
+    const matrix = buildSpaceSizesMatrix(
+      [
+        item('a', 'footwear-kids', '33', '2026-06-01', undefined, 'EU', 'emma'),
+        item('b', 'height', '134', '2026-05-01', undefined, 'cm', 'emma'),
+        item(
+          'c',
+          'footwear-adult',
+          '42',
+          '2026-06-01',
+          undefined,
+          'EU',
+          'adam',
+        ),
+      ],
+      today,
+    );
+    // Columns follow catalog order: footwear-adult precedes footwear-kids
+    // in MVP_SIZE_TYPE_CATALOG.
+    expect(matrix.columns.map((c) => c.sizeTypeID)).toEqual([
+      'footwear-adult',
+      'footwear-kids',
+      'height',
+    ]);
+    expect(matrix.rows.map((r) => r.contactID)).toEqual(['adam', 'emma']);
+    // Every row has one cell per column, aligned by index.
+    for (const row of matrix.rows) {
+      expect(row.cells).toHaveLength(matrix.columns.length);
+    }
+  });
+
+  it('resolves each cell to that member CURRENT value, not the latest-created record', () => {
+    // Two records for the same type/member: the one with createdAt later but
+    // an earlier effectiveDate must NOT win — current() picks by
+    // effectiveDate (most recent that isn't future-dated), per
+    // currentSizeRecord()'s rule, same as groupContactSizes above.
+    const matrix = buildSpaceSizesMatrix(
+      [
+        item(
+          'a',
+          'footwear-kids',
+          '32',
+          '2026-01-10',
+          '2026-06-15T00:00:00Z', // created LAST but effective EARLIEST
+          'EU',
+          'emma',
+        ),
+        item(
+          'b',
+          'footwear-kids',
+          '33',
+          '2026-06-01',
+          '2026-01-01T00:00:00Z', // created FIRST but effective LATEST
+          'EU',
+          'emma',
+        ),
+      ],
+      today,
+    );
+    const column = matrix.columns.findIndex(
+      (c) => c.sizeTypeID === 'footwear-kids',
+    );
+    const emmaRow = matrix.rows.find((r) => r.contactID === 'emma');
+    expect(emmaRow?.cells[column]?.record.value).toBe('33');
+  });
+
+  it('leaves a cell empty (undefined), not an error, when a member has no record for a column', () => {
+    const matrix = buildSpaceSizesMatrix(
+      [
+        item('a', 'footwear-kids', '33', '2026-06-01', undefined, 'EU', 'emma'),
+        item('b', 'height', '134', '2026-06-01', undefined, 'cm', 'adam'),
+      ],
+      today,
+    );
+    const heightColumn = matrix.columns.findIndex(
+      (c) => c.sizeTypeID === 'height',
+    );
+    const emmaRow = matrix.rows.find((r) => r.contactID === 'emma');
+    expect(emmaRow?.cells[heightColumn]).toBeUndefined();
+
+    const footwearColumn = matrix.columns.findIndex(
+      (c) => c.sizeTypeID === 'footwear-kids',
+    );
+    const adamRow = matrix.rows.find((r) => r.contactID === 'adam');
+    expect(adamRow?.cells[footwearColumn]).toBeUndefined();
+  });
+
+  it('ignores future-dated records for the cell value', () => {
+    const matrix = buildSpaceSizesMatrix(
+      [
+        item('a', 'footwear-kids', '33', '2026-06-01', undefined, 'EU', 'emma'),
+        item('b', 'footwear-kids', '34', '2199-01-01', undefined, 'EU', 'emma'),
+      ],
+      today,
+    );
+    const column = matrix.columns.findIndex(
+      (c) => c.sizeTypeID === 'footwear-kids',
+    );
+    const emmaRow = matrix.rows.find((r) => r.contactID === 'emma');
+    expect(emmaRow?.cells[column]?.record.value).toBe('33');
+  });
+
+  it('returns an empty matrix for a space with no records', () => {
+    expect(buildSpaceSizesMatrix([], today)).toEqual({
+      columns: [],
+      rows: [],
+    });
   });
 });
