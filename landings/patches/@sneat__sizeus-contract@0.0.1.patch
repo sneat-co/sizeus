@@ -1,0 +1,71 @@
+diff --git a/dist/index.js b/dist/index.js
+index 889223c..3e09aa9 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -4,4 +4,4 @@
+ // rows, …) are exported from here so that both the Sneat super-app extension
+ // libs and the standalone sizechart.app resolve every shared model from this
+ // single package. No consumer may re-declare these.
+-export * from './lib';
++export * from './lib/index.js';
+diff --git a/dist/lib/catalog/index.js b/dist/lib/catalog/index.js
+index 6f6eb3c..84ca3df 100644
+--- a/dist/lib/catalog/index.js
++++ b/dist/lib/catalog/index.js
+@@ -1,2 +1,2 @@
+-export * from './size-type';
+-export * from './mvp-catalog';
++export * from './size-type.js';
++export * from './mvp-catalog.js';
+diff --git a/dist/lib/conversion/all.js b/dist/lib/conversion/all.js
+index 2ae6ea8..189706a 100644
+--- a/dist/lib/conversion/all.js
++++ b/dist/lib/conversion/all.js
+@@ -1,4 +1,4 @@
+-import { FOOTWEAR_ADULT_CONVERSION, FOOTWEAR_KIDS_CONVERSION } from './footwear';
++import { FOOTWEAR_ADULT_CONVERSION, FOOTWEAR_KIDS_CONVERSION } from './footwear.js';
+ // Every conversion table the contract ships, in the order they should be
+ // presented. Consumers (e.g. the sizechart.app landing that generates one
+ // SEO page per chart) enumerate this instead of hard-coding the table names,
+diff --git a/dist/lib/conversion/conversion-hint.js b/dist/lib/conversion/conversion-hint.js
+index 9e6a87b..707e99e 100644
+--- a/dist/lib/conversion/conversion-hint.js
++++ b/dist/lib/conversion/conversion-hint.js
+@@ -1,4 +1,4 @@
+-import { FOOTWEAR_ADULT_CONVERSION, FOOTWEAR_KIDS_CONVERSION } from './footwear';
++import { FOOTWEAR_ADULT_CONVERSION, FOOTWEAR_KIDS_CONVERSION } from './footwear.js';
+ // Every conversion table shipped in this build. Adding a table for a new
+ // size type (or a new system pair on an existing one) is pure data — append
+ // here — mirroring AC catalog-extends-without-migration for the catalog
+diff --git a/dist/lib/conversion/index.js b/dist/lib/conversion/index.js
+index 19efe89..001bfea 100644
+--- a/dist/lib/conversion/index.js
++++ b/dist/lib/conversion/index.js
+@@ -1,4 +1,4 @@
+-export * from './types';
+-export * from './footwear';
+-export * from './all';
+-export * from './conversion-hint';
++export * from './types.js';
++export * from './footwear.js';
++export * from './all.js';
++export * from './conversion-hint.js';
+diff --git a/dist/lib/index.js b/dist/lib/index.js
+index 8fd6f08..aa88a04 100644
+--- a/dist/lib/index.js
++++ b/dist/lib/index.js
+@@ -1,7 +1,7 @@
+-export * from './size-system';
+-export * from './size-record';
+-export * from './size-history';
+-export * from './kit-sheet-row';
+-export * from './current-size-record';
+-export * from './catalog';
+-export * from './conversion';
++export * from './size-system.js';
++export * from './size-record.js';
++export * from './size-history.js';
++export * from './kit-sheet-row.js';
++export * from './current-size-record.js';
++export * from './catalog/index.js';
++export * from './conversion/index.js';

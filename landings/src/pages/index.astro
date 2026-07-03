@@ -1,9 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceCard from "../components/ServiceCard.astro";
+import { ALL_CONVERSION_TABLES } from "@sneat/sizeus-contract";
+import { CHART_PRESENTATION } from "../lib/chart-presentation";
 
 // Landing for the standalone SizeChart product (sizechart.app). Same app,
 // same per-Space model and Sneat auth as the sizeus extension inside Sneat.app.
+
+const charts = ALL_CONVERSION_TABLES.filter(
+  (table) => CHART_PRESENTATION[table.sizeTypeID],
+).map((table) => CHART_PRESENTATION[table.sizeTypeID]);
 
 const steps = [
   { icon: "1️⃣", title: "Sign in with Sneat", text: "One account across sizechart.app and Sneat.app — no new signup." },
@@ -36,6 +42,31 @@ const why = [
       </div>
 
       <p class="microcopy">✨ One Sneat account · 🔒 Privacy-first · 🆓 Free to start</p>
+    </div>
+  </section>
+
+  <!-- Free size charts -->
+  <section id="size-charts" class="section soft charts-section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">No sign-in needed</p>
+        <h2>Free size conversion charts</h2>
+        <p>
+          Quick-reference EU / UK / US conversion charts, straight from the
+          same data SizeChart uses in the app.
+        </p>
+      </div>
+      <div class="chart-links">
+        {charts.map((chart) => (
+          <a class="chart-link" href={`/en/${chart.slug}`}>
+            <span class="chart-link-title">{chart.hubLabel}</span>
+            <span class="chart-link-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-center all-charts">
+        <a href="/en/size-charts">See all size charts →</a>
+      </p>
     </div>
   </section>
 
@@ -150,6 +181,41 @@ const why = [
     margin-bottom: 0;
     font-size: 0.85rem;
     color: var(--color-text-muted);
+  }
+
+  .charts-section .section-head p {
+    margin-top: var(--space-1);
+  }
+  .chart-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .chart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--brand-radius-pill);
+    padding: 0.75rem 1.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, border-color 0.2s ease;
+  }
+  .chart-link:hover {
+    text-decoration: none;
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  .chart-link-arrow {
+    color: var(--color-accent);
+  }
+  .all-charts {
+    margin-top: var(--space-3);
+    font-weight: 600;
   }
 
   .step {

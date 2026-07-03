@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
+    "@sneat/sizeus-contract": "file:../../sizeus-contract",
     "astro": "^5.0.0"
   },
   "devDependencies": {

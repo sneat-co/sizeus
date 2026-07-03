@@ -1,0 +1,185 @@
+---
+// One page per shipped conversion table (ALL_CONVERSION_TABLES), generated
+// at build time. The numeric data comes entirely from @sneat/sizeus-contract
+// — this file only lays it out. Adding a table to the contract with a
+// presentation entry in chart-presentation.ts is enough to get a new page;
+// tables without a presentation entry are skipped (no 500).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ALL_CONVERSION_TABLES } from "@sneat/sizeus-contract";
+import type { ISizeTypeConversionTable } from "@sneat/sizeus-contract";
+import {
+  CHART_PRESENTATION,
+  unreliableSystems,
+  type ChartPresentation,
+} from "../../lib/chart-presentation";
+
+export function getStaticPaths() {
+  return ALL_CONVERSION_TABLES.filter(
+    (table) => CHART_PRESENTATION[table.sizeTypeID],
+  ).map((table) => {
+    const presentation = CHART_PRESENTATION[table.sizeTypeID];
+    return {
+      params: { chart: presentation.slug },
+      props: { table, presentation },
+    };
+  });
+}
+
+interface Props {
+  table: ISizeTypeConversionTable;
+  presentation: ChartPresentation;
+}
+
+const { table, presentation } = Astro.props;
+const unreliable = unreliableSystems(table);
+const hasUnreliableColumn = unreliable.size > 0;
+const reliableSystems = table.systems.filter((s) => !unreliable.has(s));
+const unreliableList = Array.from(unreliable).join("/");
+const reliableList = reliableSystems.join("/");
+const ageQualifier = table.sizeTypeID.includes("kids") ? " kids" : "";
+---
+
+<BaseLayout title={presentation.title} description={presentation.description}>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Size conversion chart</p>
+      <h1>{presentation.h1}</h1>
+      <p class="intro">{presentation.intro}</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>{presentation.h1} — reference values</caption>
+          <thead>
+            <tr>
+              {table.systems.map((system) => (
+                <th scope="col">
+                  {system}
+                  {unreliable.has(system) && <sup aria-hidden="true">*</sup>}
+                  {unreliable.has(system) && (
+                    <span class="visually-hidden"> (approximate)</span>
+                  )}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => (
+              <tr>
+                {table.systems.map((system) => (
+                  <td class={unreliable.has(system) ? "approx" : undefined}>
+                    {row[system] ?? "—"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {hasUnreliableColumn && (
+        <p class="footnote">
+          * {unreliableList}{ageQualifier} sizes are approximate — they don't
+          map cleanly to {reliableList}; treat as a rough starting point only.
+        </p>
+      )}
+
+      <p class="disclaimer">
+        Indicative only — sizes vary by brand and fit; always check the
+        retailer's own chart.
+      </p>
+
+      <p class="cta-line">
+        Tired of looking this up? <a href="/login">Save everyone's sizes once →</a>
+      </p>
+
+      <p class="back"><a href="/en/size-charts">← All size charts</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 720px;
+  }
+  .prose h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    margin-bottom: var(--space-2);
+  }
+  .intro {
+    font-size: 1.05rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-block: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 320px;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    padding: var(--space-2) var(--space-2) 0;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  thead th {
+    background: var(--color-soft);
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--color-soft) 55%, transparent);
+  }
+
+  td.approx {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .footnote {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .disclaimer {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    border-left: 3px solid var(--color-border);
+    padding-left: var(--space-2);
+  }
+
+  .cta-line {
+    margin-top: var(--space-3);
+    font-weight: 700;
+  }
+
+  .back {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+</style>
