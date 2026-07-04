@@ -45,7 +45,7 @@
     "@sneat/random": "0.0.4",
     "@sneat/space-components": "0.9.0",
     "@sneat/space-models": "0.9.0",
-    "@sneat/sizeus-contract": "file:../sizeus-contract",
+    "@sneat/sizeus-contract": "^0.0.1",
     "@sneat/space-services": "0.9.0",
     "@sneat/ui": "0.9.0",
     "@sneat/wizard": "0.9.0",
