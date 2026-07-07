@@ -1,12 +1,12 @@
 // Presentation data for the size-conversion-table landing pages.
 //
 // The numeric conversion data itself lives entirely in the shared
-// `@sneat/sizeus-contract` package (ALL_CONVERSION_TABLES) — that is the
+// `@sneat/extension-sizeus-contract` package (ALL_CONVERSION_TABLES) — that is the
 // single source of truth. This file holds only *presentation* concerns
 // (slug, headline, intro copy, SEO title/description) keyed by the
 // contract's `sizeTypeID`, so a page is generated per shipped table and a
 // future table only needs a new entry here to appear on the site.
-import type { ISizeTypeConversionTable } from "@sneat/sizeus-contract";
+import type { ISizeTypeConversionTable } from "@sneat/extension-sizeus-contract";
 
 export interface ChartPresentation {
   /** Route slug -> renders at /en/<slug> */

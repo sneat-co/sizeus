@@ -11,7 +11,7 @@
     "@sneat/data": "^0.19.0",
     "@sneat/dto": "^0.19.0",
     "@sneat/space-models": "^0.19.0",
-    "@sneat/sizeus-contract": "^0.0.1",
+    "@sneat/extension-sizeus-contract": "^0.0.1",
     "vitest": "^4.0.9"
   },
   "sideEffects": false

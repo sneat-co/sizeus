@@ -1,7 +1,7 @@
 packages:
   - .
 
-# Fixes a compatibility bug in @sneat/sizeus-contract's published dist:
+# Fixes a compatibility bug in @sneat/extension-sizeus-contract's published dist:
 # every relative import/export across the compiled output is extensionless
 # (e.g. `export * from './lib'`), which TypeScript's `moduleResolution:
 # "bundler"` allows at compile time but Node's native ESM resolver rejects
@@ -10,7 +10,7 @@ packages:
 # appends explicit `.js`/`index.js` extensions; no behavior changes. See
 # patches/@sneat__sizeus-contract@0.0.1.patch.
 patchedDependencies:
-  "@sneat/sizeus-contract@0.0.1": patches/@sneat__sizeus-contract@0.0.1.patch
+  "@sneat/extension-sizeus-contract@0.0.1": patches/@sneat__sizeus-contract@0.0.1.patch
 
 allowBuilds:
   esbuild: true

@@ -7,7 +7,7 @@ import {
   MVP_SIZE_TYPE_CATALOG,
   SizeSystem,
   SizeTypeCategory,
-} from '@sneat/sizeus-contract';
+} from '@sneat/extension-sizeus-contract';
 
 // Display titles for the catalog's top-level categories (used by the record
 // form's grouped size-type picker and by group headers).
@@ -33,7 +33,7 @@ export interface IConversionHint {
 
 // Render-time-only indicative equivalents of (sizeTypeID, system, value) in
 // every OTHER system the catalog lists as applicable for that size type.
-// Delegates entirely to `conversionHint()` from @sneat/sizeus-contract (Task
+// Delegates entirely to `conversionHint()` from @sneat/extension-sizeus-contract (Task
 // 3's conversion tables) — no local conversion logic or tables here. A
 // target system is included only when `conversionHint` returns non-null
 // (reliable pair, value in range); unknown types, same-system, unlisted or

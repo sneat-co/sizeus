@@ -37,7 +37,7 @@ import {
   MVP_SIZE_TYPE_CATALOG,
   SizeSystem,
   SizeTypeCategory,
-} from '@sneat/sizeus-contract';
+} from '@sneat/extension-sizeus-contract';
 import { SIZE_TYPE_CATEGORY_TITLES, todayISO } from './contact-sizes-view';
 
 // In-place "record a size" form of the contact Sizes view: pick a size type
