@@ -15,8 +15,8 @@ importers:
         specifier: ^3.2.0
         version: 3.7.3
       '@sneat/sizeus-contract':
-        specifier: file:../../sizeus-contract
-        version: file:../../sizeus-contract(patch_hash=31737eb0da79397b44a118ee1bafe8688eabab02c14d6ab580b7212c261823d0)
+        specifier: ^0.0.1
+        version: 0.0.1(patch_hash=31737eb0da79397b44a118ee1bafe8688eabab02c14d6ab580b7212c261823d0)
       astro:
         specifier: ^5.0.0
         version: 5.18.2(@types/node@24.13.2)(rollup@4.62.2)(typescript@5.9.3)
@@ -933,8 +933,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@sneat/sizeus-contract@file:../../sizeus-contract':
-    resolution: {directory: ../../sizeus-contract, type: directory}
+  '@sneat/sizeus-contract@0.0.1':
+    resolution: {integrity: sha512-GWzi/FK7CY6I1k+HFJ+NF2q3qBsD0bTIePoQWjxe35r/eW6ztGag1l1nUB7n6rYFJpoSU0h92hbq3KBW1ctsWg==}
 
   '@speed-highlight/core@1.2.17':
     resolution: {integrity: sha512-Z92FwKpCtfaW1V0jTU/fh3QzYEZN8wDwrzRIBoADCJfn4mJCNcJN/XegifX7BDrQ8/h9Xh/JnbyMchL0FqXrkg==}
@@ -2585,7 +2585,7 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sneat/sizeus-contract@file:../../sizeus-contract(patch_hash=31737eb0da79397b44a118ee1bafe8688eabab02c14d6ab580b7212c261823d0)': {}
+  '@sneat/sizeus-contract@0.0.1(patch_hash=31737eb0da79397b44a118ee1bafe8688eabab02c14d6ab580b7212c261823d0)': {}
 
   '@speed-highlight/core@1.2.17': {}
 
