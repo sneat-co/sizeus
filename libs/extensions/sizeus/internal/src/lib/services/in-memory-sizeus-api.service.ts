@@ -4,7 +4,7 @@ import {
   ISizeRecordItem,
   ISizeusApiService,
 } from '@sneat/extension-sizeus-contract';
-import { currentSizeRecord, ISizeRecord } from '@sneat/sizeus-contract';
+import { currentSizeRecord, ISizeRecord } from '@sneat/extension-sizeus-contract';
 import { Observable, of, throwError } from 'rxjs';
 
 // In-memory implementation of ISizeusApiService.
@@ -18,7 +18,7 @@ import { Observable, of, throwError } from 'rxjs';
 //   - createSizeRecord stamps the creation timestamp (server-assigned in the
 //     real API) and generates a record ID;
 //   - "current" uses the shared currentSizeRecord() rule from
-//     @sneat/sizeus-contract.
+//     @sneat/extension-sizeus-contract.
 //
 // A later task swaps this for the HTTP/Firestore-backed service by re-binding
 // SIZEUS_API_SERVICE in provideSizeusInternal() — no consumer changes needed.

@@ -1,12 +1,12 @@
 ---
 // One page per shipped conversion table (ALL_CONVERSION_TABLES), generated
-// at build time. The numeric data comes entirely from @sneat/sizeus-contract
+// at build time. The numeric data comes entirely from @sneat/extension-sizeus-contract
 // — this file only lays it out. Adding a table to the contract with a
 // presentation entry in chart-presentation.ts is enough to get a new page;
 // tables without a presentation entry are skipped (no 500).
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { ALL_CONVERSION_TABLES } from "@sneat/sizeus-contract";
-import type { ISizeTypeConversionTable } from "@sneat/sizeus-contract";
+import { ALL_CONVERSION_TABLES } from "@sneat/extension-sizeus-contract";
+import type { ISizeTypeConversionTable } from "@sneat/extension-sizeus-contract";
 import {
   CHART_PRESENTATION,
   unreliableSystems,

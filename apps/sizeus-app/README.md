@@ -23,7 +23,7 @@ They share one model because they share every layer below the shell:
   from `@sneat/extension-sizeus-shared`; there is no standalone-only fork of
   any Sizes UI.
 - **Same contract package** — all model types (`ISizeRecord`, size types,
-  systems) come from `@sneat/sizeus-contract`, mirrored by the Go backend in
+  systems) come from `@sneat/extension-sizeus-contract`, mirrored by the Go backend in
   `backend/`.
 - **Same Space-scoped API** — every read/write goes through the
   `SIZEUS_API_SERVICE` token (`ISizeusApiService`), whose real implementation

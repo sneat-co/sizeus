@@ -1,4 +1,4 @@
-import { IKitSheetCell, IKitSheetRow } from '@sneat/sizeus-contract';
+import { IKitSheetCell, IKitSheetRow } from '@sneat/extension-sizeus-contract';
 import { ISpaceSizesMatrix, ISpaceSizesMatrixColumn } from './contact-sizes-view';
 
 // AC kit-sheet-csv-export — client-side matrix -> CSV kit-sheet export. Pure
@@ -16,7 +16,7 @@ function selectedColumnsOf(
 // Builds the kit-sheet export rows for a subset of the space Sizes matrix's
 // columns: one row per member (matrix row order preserved), cells keyed by
 // sizeTypeID and present only for a SELECTED column where that member has a
-// current value. Reuses IKitSheetRow/IKitSheetCell from @sneat/sizeus-contract
+// current value. Reuses IKitSheetRow/IKitSheetCell from @sneat/extension-sizeus-contract
 // (designed for this export) rather than declaring a local row shape.
 export function buildKitSheetRows(
   matrix: ISpaceSizesMatrix,
