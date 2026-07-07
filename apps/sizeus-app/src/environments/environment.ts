@@ -31,4 +31,8 @@ export const sizeusAppEnvironmentConfig: IEnvironmentConfig =
     // Full-page redirect sign-in is the robust default for a freshly-deployed
     // domain. BaseAppComponent completes it via getRedirectResult().
     signInMethod: 'redirect',
+    // GA4 for the SizeChart product (sizechart.app). Activates the gtag GA4
+    // backend auto-wired by getStandardSneatProviders → provideSneatAnalytics;
+    // every hit is tagged surface="app".
+    googleAnalytics: { measurementId: 'G-3VCQHYVQBJ' },
   });
