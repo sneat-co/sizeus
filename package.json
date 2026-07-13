@@ -39,7 +39,7 @@
     "@sneat/extension-contactus-contract": "0.12.1",
     "@sneat/extension-contactus-internal": "0.12.3",
     "@sneat/extension-contactus-shared": "0.12.3",
-    "@sneat/extension-sizeus-contract": "workspace:*",
+    "@sneat/extension-sizeus-contract": "^0.0.2",
     "@sneat/grid": "0.22.1",
     "@sneat/logging": "0.22.1",
     "@sneat/mod-assetus-core": "0.11.0",
