@@ -13,7 +13,7 @@
     "@sneat/core": "^0.22.0",
     "@sneat/space-models": "^0.22.0",
     "@sneat/space-services": "^0.22.0",
-    "@sneat/extension-sizeus-contract": "workspace:*",
+    "@sneat/extension-sizeus-contract": "^0.0.2",
     "vitest": "^4.0.9"
   },
   "sideEffects": false
