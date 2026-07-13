@@ -1,3 +1,5 @@
+packages:
+  - 'libs/**'
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
