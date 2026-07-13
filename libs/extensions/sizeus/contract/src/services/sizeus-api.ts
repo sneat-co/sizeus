@@ -1,6 +1,7 @@
 import { InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ISizeRecord, SizeSystem } from '@sneat/extension-sizeus-contract';
+import { ISizeRecord } from '../size-record';
+import { SizeSystem } from '../size-system';
 
 // Request to record a size for a contact of a Space. Mirrors the backend
 // facade4sizeus.CreateSizeRecordRequest: it intentionally has NO createdAt
