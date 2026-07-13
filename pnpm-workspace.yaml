@@ -1,5 +1,13 @@
 packages:
   - '.'
+# Force a single copy of the space-* framework packages. Transitive @sneat peers
+# (assetus/contactus extensions) pull older 0.9/0.19 copies, so ModuleSpaceItemService
+# resolves to two different versions and the SizeusServiceWithSpaceItem intersection
+# stops matching the SpaceItemPageBaseComponent constructor (TS2345). Pin to 0.22.1.
+overrides:
+  '@sneat/space-components': 0.22.1
+  '@sneat/space-services': 0.22.1
+  '@sneat/space-models': 0.22.1
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true

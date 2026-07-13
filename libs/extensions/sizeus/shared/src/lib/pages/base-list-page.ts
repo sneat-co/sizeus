@@ -10,6 +10,7 @@ import {
   IListDbo,
   ListType,
 } from '@sneat/extension-sizeus-contract';
+import { ModuleSpaceItemService } from '@sneat/space-services';
 import { SizeusComponentBaseParams } from '../sizeus-component-base-params';
 
 export abstract class BaseListPage extends SpaceItemPageBaseComponent<
@@ -29,7 +30,14 @@ export abstract class BaseListPage extends SpaceItemPageBaseComponent<
     // defaultBackPage: DefaultBackPage,
     protected readonly params: SizeusComponentBaseParams,
   ) {
-    super('lists', 'list', params.listService);
+    // params.listService is ISizeusService & ModuleSpaceItemService<...>; TS won't
+    // accept an intersection as the class (protected members), but the bound impl
+    // genuinely extends ModuleSpaceItemService — so narrow to it explicitly.
+    super(
+      'lists',
+      'list',
+      params.listService as ModuleSpaceItemService<IListBrief, IListDbo>,
+    );
   }
 
   protected override setItemContext(item: IListContext): void {

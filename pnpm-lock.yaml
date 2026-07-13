@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@sneat/space-components': 0.22.1
+  '@sneat/space-services': 0.22.1
+  '@sneat/space-models': 0.22.1
+
 importers:
 
   .:
@@ -4118,7 +4123,7 @@ packages:
       '@angular/core': ^21.0.0
       '@sneat/core': ^0.9.0
       '@sneat/dto': ^0.9.0
-      '@sneat/space-models': ^0.9.0
+      '@sneat/space-models': 0.22.1
       rxjs: ^7.0.0
       vitest: ^4.0.9
 
@@ -4141,9 +4146,9 @@ packages:
       '@sneat/core': ^0.9.0
       '@sneat/dto': ^0.9.0
       '@sneat/logging': ^0.9.0
-      '@sneat/space-components': ^0.9.0
-      '@sneat/space-models': ^0.9.0
-      '@sneat/space-services': ^0.9.0
+      '@sneat/space-components': 0.22.1
+      '@sneat/space-models': 0.22.1
+      '@sneat/space-services': 0.22.1
       '@sneat/ui': ^0.9.0
       date-fns: ^4.1.0
       rxjs: ^7.0.0
@@ -4181,9 +4186,9 @@ packages:
       '@sneat/extension-contactus-contract': ^0.12.0
       '@sneat/extension-contactus-shared': ^0.12.0
       '@sneat/random': ^0.0.4
-      '@sneat/space-components': ^0.12.0
-      '@sneat/space-models': ^0.12.0
-      '@sneat/space-services': ^0.12.0
+      '@sneat/space-components': 0.22.1
+      '@sneat/space-models': 0.22.1
+      '@sneat/space-services': 0.22.1
       '@sneat/ui': ^0.12.0
       angularx-qrcode: ^21.0.0
       rxjs: ^7.0.0
@@ -4209,9 +4214,9 @@ packages:
       '@sneat/extension-assetus-contract': ^0.0.5
       '@sneat/extension-calendarius-contract': ^0.12.0
       '@sneat/extension-contactus-contract': ^0.12.0
-      '@sneat/space-components': ^0.12.0
-      '@sneat/space-models': ^0.12.0
-      '@sneat/space-services': ^0.12.0
+      '@sneat/space-components': 0.22.1
+      '@sneat/space-models': 0.22.1
+      '@sneat/space-services': 0.22.1
       '@sneat/ui': ^0.12.0
       rxjs: ^7.0.0
 
@@ -4223,7 +4228,7 @@ packages:
       '@sneat/data': ^0.19.0
       '@sneat/dto': ^0.19.0
       '@sneat/sizeus-contract': ^0.0.1
-      '@sneat/space-models': ^0.19.0
+      '@sneat/space-models': 0.22.1
       rxjs: ^7.0.0
       vitest: ^4.0.9
 
