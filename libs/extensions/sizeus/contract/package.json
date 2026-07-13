@@ -1,6 +1,6 @@
 {
   "name": "@sneat/extension-sizeus-contract",
-  "version": "0.0.2",
+  "version": "0.0.5",
   "publishConfig": {
     "access": "public"
   },
