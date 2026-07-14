@@ -1,12 +1,8 @@
-# sneat-ext-template
+# sizeus
 
-A template for starting a new **Sneat frontend extension** — an Nx workspace
-with an Angular + Ionic app that mounts a Sneat extension (the
-`contract` / `internal` / `shared` library triad) on the standard Sneat app
-shell (auth, spaces, UI).
-
-It is the frontend counterpart to [`sneat-mod-template`](https://github.com/sneat-co/sneat-mod-template)
-(which scaffolds the Go module/backend).
+The Sizeus implementation repository and standalone SizeChart application. Its
+public frontend contract is owned and published only by
+[`ext-sizeus`](https://github.com/sneat-co/ext-sizeus).
 
 ## Stack
 
@@ -23,79 +19,27 @@ apps/
   sizeus-app/        # the Ionic app (composition root)
   sizeus-app-e2e/    # Playwright e2e
 libs/extensions/sizeus/
-  contract/            # @sneat/extension-sizeus-contract  — tokens & DTOs
-  internal/            # @sneat/extension-sizeus-internal   — service impls + provideSizeusInternal()
-  shared/              # @sneat/extension-sizeus-shared     — pages/components
+  runtime/              # @sneat/extension-sizeus — providers, routes, pages and implementation
 landings/              # static Astro marketing site (the public apex) — see docs/HOSTING.md
 ```
 
-## Wiring extension services (DI)
+Sizeus has no separate UI package because no sibling source library reuses its
+components. Both SizeChart and Sneat.app consume the same runtime routes.
 
-Consumers depend only on **`contract`** tokens; the **`internal`** lib binds those
-tokens to implementations. There are two places to bind, and the choice matters
-for startup cost. Full rationale in the
-[frontend-apps standard](https://github.com/sneat-co/sneat-libs/blob/main/docs/extension-standards/frontend-apps.md).
+## Wiring extension services
 
-**1. Root register function — `provideSizeusInternal()` (default).** One function
-binds **every** always-on contract token; the app calls it once at bootstrap
-(`apps/sizeus-app/src/main.ts`). Single wiring call, single audit site, no
-unbound-token crashes.
+Consumers use tokens from `@sneat/extension-sizeus-contract`. The runtime binds
+them once at app composition:
 
 ```ts
-// libs/extensions/sizeus/internal/src/lib/provide-sizeus-internal.ts
-export function provideSizeusInternal(): Provider[] {
+// libs/extensions/sizeus/runtime/src/lib/provide-sizeus.ts
+export function provideSizeus(): Provider[] {
   return [ListService, { provide: SIZEUS_SERVICE, useExisting: ListService }];
 }
 ```
 
-**2. Lazy, route-scoped providers (for heavy, route-only capabilities).** When a
-capability is reached on **one route** and drags in a **heavy or cross-extension
-dependency** (e.g. a sibling extension's service that is *not* `providedIn:'root'`),
-do **not** bind it at root — a user who never opens that route would pay for it.
-Ship a route bundle whose `providers` create a child injector, so those services
-load **only when the route activates**. `internal` may import `shared`, so the
-route can lazy-load the shared page while the page still injects only the token:
-
-```ts
-// libs/extensions/sizeus/internal/src/lib/provide-sizeus-<feature>.ts
-export function provideSizeus<Feature>(): Provider[] {
-  return [
-    HeavyDep,                                       // not providedIn:'root'
-    <Feature>Service,
-    { provide: <FEATURE>_SERVICE, useExisting: <Feature>Service },
-  ];
-}
-
-export const template<Feature>Routes: Route[] = [
-  {
-    path: '<feature>/:id',
-    providers: [...provideSizeus<Feature>()],     // route-scoped, lazy
-    loadComponent: () =>
-      import('@sneat/extension-sizeus-shared').then((m) => m.<Feature>PageComponent),
-  },
-];
-```
-
-The host mounts `...template<Feature>Routes` under its space shell; the same export
-serves both `sizeus-app` and the main Sneat app. Rule of thumb: **bind in
-`provideSizeusInternal()` by default; move a binding to a route-scoped bundle
-when it is used on one route only *and* pulls in a heavy/cross-extension dep.**
-
-## Create a new extension
-
-Clone this template into your target repo, then run the rename script with your
-extension id (a single lowercase token):
-
-```sh
-./customize.sh gameboard
-pnpm install                       # reconcile the renamed workspace packages
-pnpm exec nx build gameboard-app   # verify
-```
-
-`customize.sh` renames `template → <id>` across the workspace (app, libs,
-package names, symbols, selectors, `appId`/title) **without** corrupting Angular
-keywords like `templateUrl`, inline `template:`, or `<ng-template>`. It removes
-itself when done.
+Only app bootstrap and app routing import the runtime. Other extension libraries
+must use the contract and, where needed, an explicitly reusable UI package.
 
 ## Develop
 

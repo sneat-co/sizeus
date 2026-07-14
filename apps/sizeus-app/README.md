@@ -14,13 +14,13 @@ The same size records and history are visible from two surfaces:
    matrix) and `contact/:contactID/sizes` (contact Sizes aspect) from the same
    `@sneat/extension-sizeus-*` libraries.
 2. **sizechart.app standalone** — this app mounts the very same routes/pages
-   (`libs/extensions/sizeus/shared` → `sizeusRoutes`) under its own space shell
+   (`libs/extensions/sizeus/runtime` → `sizeusRoutes`) under its own space shell
    (`src/app/space/sizeus-space.routes.ts`).
 
 They share one model because they share every layer below the shell:
 
 - **Same libraries** — both surfaces lazy-load the identical page components
-  from `@sneat/extension-sizeus-shared`; there is no standalone-only fork of
+  from `@sneat/extension-sizeus`; there is no standalone-only fork of
   any Sizes UI.
 - **Same contract package** — all model types (`ISizeRecord`, size types,
   systems) come from `@sneat/extension-sizeus-contract`, mirrored by the Go backend in
@@ -41,14 +41,14 @@ signing in to Sneat.
 
 ## What remains to flip on the real backend
 
-The composition root (`src/main.ts` → `provideSizeusInternal()`) currently
+The composition root (`src/main.ts` → `provideSizeus()`) currently
 binds `SIZEUS_API_SERVICE` to `InMemorySizeusApiService` because the Go backend
 (`backend/`, facade4sizeus) is not deployed yet. Flipping to production is a
-single injectable swap in `libs/extensions/sizeus/internal`:
+single injectable swap in `libs/extensions/sizeus/runtime`:
 
 1. Implement the HTTP-backed `ISizeusApiService` calling
    `/spaces/{spaceID}/ext/sizeus/...` with the Sneat auth token.
-2. Bind it instead of the in-memory service in `provideSizeusInternal()`.
+2. Bind it instead of the in-memory service in `provideSizeus()`.
 
 No page, route, or contract changes are needed — both surfaces pick up the
 real backend from the same binding.

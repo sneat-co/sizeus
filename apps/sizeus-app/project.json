@@ -5,8 +5,8 @@
   "prefix": "sizeus",
   "sourceRoot": "apps/sizeus-app/src",
   "tags": [
-    "type:app",
-    "scope:sizeus"
+    "layer:app",
+    "domain:sizeus"
   ],
   "targets": {
     "build": {

@@ -15,14 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@sneat/extension-sizeus-contract": [
-        "./libs/extensions/sizeus/contract/src/index.ts"
-      ],
-      "@sneat/extension-sizeus-shared": [
-        "./libs/extensions/sizeus/shared/src/index.ts"
-      ],
-      "@sneat/extension-sizeus-internal": [
-        "./libs/extensions/sizeus/internal/src/index.ts"
+      "@sneat/extension-sizeus": [
+        "./libs/extensions/sizeus/runtime/src/index.ts"
       ]
     }
   },

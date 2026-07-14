@@ -2,13 +2,13 @@ import { Route } from '@angular/router';
 import {
   sizeusRoutes,
   SizeusSpaceMenuComponent,
-} from '@sneat/extension-sizeus-shared';
+} from '@sneat/extension-sizeus';
 import { SpaceComponentBaseParams } from '@sneat/space-components';
 
 // Thin, sizeus-only space shell. It provides SpaceComponentBaseParams (which
 // resolves the active space from the :spaceType/:spaceID route params) to all
-// children, then mounts ONLY the template routes — unlike sneat-app's
-// @sneat/space-pages, which bundles every extension. This keeps template.app
+// children, then mounts only Sizeus routes — unlike sneat-app's
+// @sneat/space-pages, which bundles every extension. This keeps Sizeus
 // decoupled while reusing the published @sneat/space-components context wiring.
 export const sizeusSpaceRoutes: Route[] = [
   {

@@ -10,7 +10,7 @@ import {
 } from '@sneat/app';
 import type { SneatApp } from '@sneat/core';
 import { authRoutes } from '@sneat/auth-ui';
-import { provideSizeusInternal } from '@sneat/extension-sizeus-internal';
+import { provideSizeus } from '@sneat/extension-sizeus';
 import { App } from './app/app';
 import { appRoutes } from './app/app.routes';
 import { sizeusAppEnvironmentConfig } from './environments/environment';
@@ -19,9 +19,7 @@ import { registerIonicons } from './register-ionicons';
 bootstrapApplication(App, {
   providers: [
     ...getStandardSneatProviders(sizeusAppEnvironmentConfig),
-    // Bind the template contract token (SIZEUS_SERVICE) to its concrete
-    // implementation. The app is the composition root and may wire -internal.
-    ...provideSizeusInternal(),
+    ...provideSizeus(),
     // `as SneatApp`: the `sizeus` appId isn't in @sneat/core's SneatApp union
     // yet. Remove the cast once @sneat/core allows any string (or once the
     // `sizeus` id is registered there). appTitle is the SizeChart brand; the
