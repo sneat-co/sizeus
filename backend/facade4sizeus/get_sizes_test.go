@@ -10,16 +10,16 @@ import (
 // Verifies: sizeus#ac:record-and-lookup-current-size. Per-contact retrieval
 // returns only that contact's records.
 func TestGetContactSizes_ReturnsOnlyThatContactsRecords(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 
 	emma := newCreateRequest("emma")
-	createdEmma := mustCreateSizeRecord(t, emma)
+	createdEmma := mustCreateSizeRecord(t, ctx, emma)
 
 	jack := newCreateRequest("jack")
 	jack.Value = "38"
-	mustCreateSizeRecord(t, jack)
+	mustCreateSizeRecord(t, ctx, jack)
 
-	got, err := GetContactSizes(userCtx(testUserID), GetContactSizesRequest{
+	got, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: emma.SpaceRequest,
 		ContactID:    "emma",
 	})
@@ -38,11 +38,11 @@ func TestGetContactSizes_ReturnsOnlyThatContactsRecords(t *testing.T) {
 }
 
 func TestGetContactSizes_EmptyForUnknownContact(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	emma := newCreateRequest("emma")
-	mustCreateSizeRecord(t, emma)
+	mustCreateSizeRecord(t, ctx, emma)
 
-	got, err := GetContactSizes(userCtx(testUserID), GetContactSizesRequest{
+	got, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: emma.SpaceRequest,
 		ContactID:    "nobody",
 	})
@@ -55,13 +55,13 @@ func TestGetContactSizes_EmptyForUnknownContact(t *testing.T) {
 }
 
 func TestGetSpaceSizes_ReturnsAllRecordsOfTheSpace(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	emma := newCreateRequest("emma")
-	mustCreateSizeRecord(t, emma)
+	mustCreateSizeRecord(t, ctx, emma)
 	jack := newCreateRequest("jack")
-	mustCreateSizeRecord(t, jack)
+	mustCreateSizeRecord(t, ctx, jack)
 
-	got, err := GetSpaceSizes(userCtx(testUserID), GetSpaceSizesRequest{SpaceRequest: emma.SpaceRequest})
+	got, err := GetSpaceSizes(userCtx(ctx, testUserID), GetSpaceSizesRequest{SpaceRequest: emma.SpaceRequest})
 	if err != nil {
 		t.Fatalf("GetSpaceSizes() error: %v", err)
 	}
@@ -80,11 +80,11 @@ func TestGetSpaceSizes_ReturnsAllRecordsOfTheSpace(t *testing.T) {
 // Verifies: sizeus#ac:non-member-rejected. Non-members are rejected with an
 // authorization error and get ZERO size data.
 func TestGetContactSizes_NonMemberRejectedWithZeroData(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	emma := newCreateRequest("emma")
-	mustCreateSizeRecord(t, emma)
+	mustCreateSizeRecord(t, ctx, emma)
 
-	got, err := GetContactSizes(userCtx(nonMemberUserID), GetContactSizesRequest{
+	got, err := GetContactSizes(userCtx(ctx, nonMemberUserID), GetContactSizesRequest{
 		SpaceRequest: emma.SpaceRequest,
 		ContactID:    "emma",
 	})
@@ -98,11 +98,11 @@ func TestGetContactSizes_NonMemberRejectedWithZeroData(t *testing.T) {
 
 // Verifies: sizeus#ac:non-member-rejected (space-wide read path).
 func TestGetSpaceSizes_NonMemberRejectedWithZeroData(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	emma := newCreateRequest("emma")
-	mustCreateSizeRecord(t, emma)
+	mustCreateSizeRecord(t, ctx, emma)
 
-	got, err := GetSpaceSizes(userCtx(nonMemberUserID), GetSpaceSizesRequest{SpaceRequest: emma.SpaceRequest})
+	got, err := GetSpaceSizes(userCtx(ctx, nonMemberUserID), GetSpaceSizesRequest{SpaceRequest: emma.SpaceRequest})
 	if !errors.Is(err, facade.ErrUnauthorized) {
 		t.Errorf("expected ErrUnauthorized, got: %v", err)
 	}
@@ -112,8 +112,8 @@ func TestGetSpaceSizes_NonMemberRejectedWithZeroData(t *testing.T) {
 }
 
 func TestGetContactSizes_ValidatesRequest(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
-	if _, err := GetContactSizes(userCtx(testUserID), GetContactSizesRequest{
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	if _, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: newCreateRequest("emma").SpaceRequest,
 	}); err == nil {
 		t.Error("expected a validation error for missing contactID")
