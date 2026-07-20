@@ -13,10 +13,10 @@ import (
 // and createdAt is stamped server-side (non-zero, not caller supplied — the
 // request has no createdAt field at all).
 func TestCreateSizeRecord_RoundTripPreservesAllFieldsVerbatim(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	request := newCreateRequest("emma")
 
-	created := mustCreateSizeRecord(t, request)
+	created := mustCreateSizeRecord(t, ctx, request)
 	if created.ID == "" {
 		t.Error("CreateSizeRecord() returned empty record ID")
 	}
@@ -27,7 +27,7 @@ func TestCreateSizeRecord_RoundTripPreservesAllFieldsVerbatim(t *testing.T) {
 		t.Error("createdAt was not stamped server-side (zero value)")
 	}
 
-	got, err := GetContactSizes(userCtx(testUserID), GetContactSizesRequest{
+	got, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: request.SpaceRequest,
 		ContactID:    request.ContactID,
 	})
@@ -77,12 +77,12 @@ func TestCreateSizeRecord_RoundTripPreservesAllFieldsVerbatim(t *testing.T) {
 // System strings are stored verbatim — even a niche system unknown to the
 // first-party literals (the contract's SizeSystem type is open).
 func TestCreateSizeRecord_SystemStoredVerbatim(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	request := newCreateRequest("emma")
 	request.System = "Mondopoint"
 	request.Value = "215"
 
-	created := mustCreateSizeRecord(t, request)
+	created := mustCreateSizeRecord(t, ctx, request)
 	if created.Record.System != "Mondopoint" {
 		t.Errorf("system = %q, want Mondopoint", created.Record.System)
 	}
@@ -90,10 +90,10 @@ func TestCreateSizeRecord_SystemStoredVerbatim(t *testing.T) {
 
 // Verifies: sizeus#ac:non-member-rejected. A non-member cannot create records.
 func TestCreateSizeRecord_NonMemberRejected(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	request := newCreateRequest("emma")
 
-	response, err := CreateSizeRecord(userCtx(nonMemberUserID), request)
+	response, err := CreateSizeRecord(userCtx(ctx, nonMemberUserID), request)
 	if !errors.Is(err, facade.ErrUnauthorized) {
 		t.Errorf("expected ErrUnauthorized, got: %v", err)
 	}
@@ -103,7 +103,7 @@ func TestCreateSizeRecord_NonMemberRejected(t *testing.T) {
 }
 
 func TestCreateSizeRecord_ValidatesRequest(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	for name, mutate := range map[string]func(*CreateSizeRecordRequest){
 		"missing contactID":     func(r *CreateSizeRecordRequest) { r.ContactID = "" },
 		"missing sizeTypeID":    func(r *CreateSizeRecordRequest) { r.SizeTypeID = "" },
@@ -116,7 +116,7 @@ func TestCreateSizeRecord_ValidatesRequest(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			request := newCreateRequest("emma")
 			mutate(&request)
-			if _, err := CreateSizeRecord(userCtx(testUserID), request); err == nil {
+			if _, err := CreateSizeRecord(userCtx(ctx, testUserID), request); err == nil {
 				t.Error("expected a validation error")
 			}
 		})

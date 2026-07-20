@@ -26,7 +26,7 @@ const testSpaceID coretypes.SpaceID = "space1"
 // newTestDBWithSpace builds an in-memory dalgo DB seeded with a single family
 // Space record (members = userIDs), wires facade.GetSneatDB to it, and returns
 // the DB. Mirrors the assetus facade test harness.
-func newTestDBWithSpace(t *testing.T, spaceID coretypes.SpaceID, userIDs ...string) dal.DB {
+func newTestDBWithSpace(t *testing.T, spaceID coretypes.SpaceID, userIDs ...string) (context.Context, dal.DB) {
 	t.Helper()
 	db := sneatcoretesting.NewMemoryDB()
 	now := time.Now()
@@ -47,13 +47,12 @@ func newTestDBWithSpace(t *testing.T, spaceID coretypes.SpaceID, userIDs ...stri
 	}); err != nil {
 		t.Fatalf("failed to seed space: %v", err)
 	}
-	facade.GetSneatDB = func(context.Context) (dal.DB, error) { return db, nil }
-	return db
+	return facade.WithSneatDB(context.Background(), db), db
 }
 
 // userCtx returns a ContextWithUser for the given user.
-func userCtx(userID string) facade.ContextWithUser {
-	return facade.NewContextWithUserID(context.Background(), userID)
+func userCtx(ctx context.Context, userID string) facade.ContextWithUser {
+	return facade.NewContextWithUserID(ctx, userID)
 }
 
 // newCreateRequest builds a fully-populated CreateSizeRecordRequest for Emma.
@@ -71,9 +70,9 @@ func newCreateRequest(contactID string) CreateSizeRecordRequest {
 }
 
 // mustCreateSizeRecord creates a size record as testUserID or fails the test.
-func mustCreateSizeRecord(t *testing.T, request CreateSizeRecordRequest) CreateSizeRecordResponse {
+func mustCreateSizeRecord(t *testing.T, ctx context.Context, request CreateSizeRecordRequest) CreateSizeRecordResponse {
 	t.Helper()
-	response, err := CreateSizeRecord(userCtx(testUserID), request)
+	response, err := CreateSizeRecord(userCtx(ctx, testUserID), request)
 	if err != nil {
 		t.Fatalf("CreateSizeRecord() error: %v", err)
 	}

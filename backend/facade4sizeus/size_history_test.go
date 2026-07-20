@@ -1,6 +1,7 @@
 package facade4sizeus
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"testing"
@@ -24,7 +25,7 @@ var fixedToday = time.Date(2026, 7, 2, 12, 0, 0, 0, time.UTC)
 // createFootwearRecord records a footwear size for emma with the given value,
 // system and effective date. It sleeps 1ms first so consecutive creates get
 // strictly increasing server-assigned createdAt stamps (deterministic ties).
-func createFootwearRecord(t *testing.T, value, system, effectiveDate string) CreateSizeRecordResponse {
+func createFootwearRecord(t *testing.T, ctx context.Context, value, system, effectiveDate string) CreateSizeRecordResponse {
 	t.Helper()
 	time.Sleep(time.Millisecond)
 	request := newCreateRequest("emma")
@@ -33,7 +34,7 @@ func createFootwearRecord(t *testing.T, value, system, effectiveDate string) Cre
 	request.EffectiveDate = effectiveDate
 	request.Note = ""
 	request.PreferredBrandNote = ""
-	return mustCreateSizeRecord(t, request)
+	return mustCreateSizeRecord(t, ctx, request)
 }
 
 // mustMarshal returns the canonical JSON bytes of v.
@@ -51,11 +52,11 @@ func mustMarshal(t *testing.T, v any) []byte {
 // still shows 31 and 33 in chronological order, byte-identical to how they
 // were stored before the third append.
 func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
 
-	eu31 := createFootwearRecord(t, "31", "EU", "2025-03-15")
-	eu33 := createFootwearRecord(t, "33", "EU", "2025-09-10")
+	eu31 := createFootwearRecord(t, ctx, "31", "EU", "2025-03-15")
+	eu33 := createFootwearRecord(t, ctx, "33", "EU", "2025-09-10")
 
 	// Snapshot the prior records as stored before the new append.
 	before := map[string][]byte{
@@ -63,10 +64,10 @@ func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) 
 		eu33.ID: mustMarshal(t, eu33.Record),
 	}
 
-	eu34 := createFootwearRecord(t, "34", "EU", "2026-07-02")
+	eu34 := createFootwearRecord(t, ctx, "34", "EU", "2026-07-02")
 
 	// The current footwear value becomes EU 34.
-	current, err := GetContactCurrentSizes(userCtx(testUserID), GetContactSizesRequest{
+	current, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: newCreateRequest("emma").SpaceRequest,
 		ContactID:    "emma",
 	})
@@ -82,7 +83,7 @@ func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) 
 
 	// The history still shows EU 31 (March) and EU 33 (September), in
 	// chronological order, and the prior records are byte-identical.
-	history, err := GetContactSizeHistory(userCtx(testUserID), GetContactSizeHistoryRequest{
+	history, err := GetContactSizeHistory(userCtx(ctx, testUserID), GetContactSizeHistoryRequest{
 		GetContactSizesRequest: GetContactSizesRequest{
 			SpaceRequest: newCreateRequest("emma").SpaceRequest,
 			ContactID:    "emma",
@@ -112,15 +113,15 @@ func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) 
 // effective one month from today does not change today's answer: current
 // stays EU 33 until that date arrives.
 func TestGetContactCurrentSizes_FutureDatedRecordNotYetCurrent(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
 
-	eu33 := createFootwearRecord(t, "33", "EU", "2026-06-01")
-	createFootwearRecord(t, "34", "EU", "2026-08-02") // one month from today
+	eu33 := createFootwearRecord(t, ctx, "33", "EU", "2026-06-01")
+	createFootwearRecord(t, ctx, "34", "EU", "2026-08-02") // one month from today
 
 	assertCurrentFootwear := func(wantID, wantValue string) {
 		t.Helper()
-		current, err := GetContactCurrentSizes(userCtx(testUserID), GetContactSizesRequest{
+		current, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 			SpaceRequest: newCreateRequest("emma").SpaceRequest,
 			ContactID:    "emma",
 		})
@@ -142,17 +143,17 @@ func TestGetContactCurrentSizes_FutureDatedRecordNotYetCurrent(t *testing.T) {
 // footwear records share the same effective date the most recently created one
 // is current.
 func TestGetContactCurrentSizes_SameEffectiveDateLatestCreatedWins(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
 
-	first := createFootwearRecord(t, "33", "EU", "2026-05-01")
-	second := createFootwearRecord(t, "34", "EU", "2026-05-01")
+	first := createFootwearRecord(t, ctx, "33", "EU", "2026-05-01")
+	second := createFootwearRecord(t, ctx, "34", "EU", "2026-05-01")
 	if !second.Record.CreatedAt.After(first.Record.CreatedAt) {
 		t.Fatalf("test precondition failed: createdAt stamps not strictly increasing (%v vs %v)",
 			first.Record.CreatedAt, second.Record.CreatedAt)
 	}
 
-	current, err := GetContactCurrentSizes(userCtx(testUserID), GetContactSizesRequest{
+	current, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: newCreateRequest("emma").SpaceRequest,
 		ContactID:    "emma",
 	})
@@ -172,17 +173,17 @@ func TestGetContactCurrentSizes_SameEffectiveDateLatestCreatedWins(t *testing.T)
 // value "1" with system "UK" through create, history, and current-value
 // retrieval — never silently normalized to another system.
 func TestSizeRecord_UK1StaysUK1Verbatim(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
 
-	created := createFootwearRecord(t, "1", "UK", "2026-06-01")
+	created := createFootwearRecord(t, ctx, "1", "UK", "2026-06-01")
 	if created.Record.Value != "1" || created.Record.System != "UK" {
 		t.Errorf("created record = %s %s, want UK 1 verbatim", created.Record.System, created.Record.Value)
 	}
 
 	spaceRequest := newCreateRequest("emma").SpaceRequest
 
-	all, err := GetContactSizes(userCtx(testUserID), GetContactSizesRequest{SpaceRequest: spaceRequest, ContactID: "emma"})
+	all, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{SpaceRequest: spaceRequest, ContactID: "emma"})
 	if err != nil {
 		t.Fatalf("GetContactSizes() error: %v", err)
 	}
@@ -190,7 +191,7 @@ func TestSizeRecord_UK1StaysUK1Verbatim(t *testing.T) {
 		t.Errorf("GetContactSizes() = %+v, want one record UK 1 verbatim", all.Records)
 	}
 
-	current, err := GetContactCurrentSizes(userCtx(testUserID), GetContactSizesRequest{SpaceRequest: spaceRequest, ContactID: "emma"})
+	current, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{SpaceRequest: spaceRequest, ContactID: "emma"})
 	if err != nil {
 		t.Fatalf("GetContactCurrentSizes() error: %v", err)
 	}
@@ -202,11 +203,11 @@ func TestSizeRecord_UK1StaysUK1Verbatim(t *testing.T) {
 // GetContactCurrentSizes reduces per size type: one current record per
 // (contact, size type) pair.
 func TestGetContactCurrentSizes_OneCurrentPerSizeType(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
 
-	createFootwearRecord(t, "31", "EU", "2025-03-15")
-	footwear := createFootwearRecord(t, "33", "EU", "2025-09-10")
+	createFootwearRecord(t, ctx, "31", "EU", "2025-03-15")
+	footwear := createFootwearRecord(t, ctx, "33", "EU", "2025-09-10")
 
 	time.Sleep(time.Millisecond)
 	hat := newCreateRequest("emma")
@@ -214,9 +215,9 @@ func TestGetContactCurrentSizes_OneCurrentPerSizeType(t *testing.T) {
 	hat.Value = "52"
 	hat.System = "cm"
 	hat.EffectiveDate = "2026-01-10"
-	hatCreated := mustCreateSizeRecord(t, hat)
+	hatCreated := mustCreateSizeRecord(t, ctx, hat)
 
-	current, err := GetContactCurrentSizes(userCtx(testUserID), GetContactSizesRequest{
+	current, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
 		SpaceRequest: hat.SpaceRequest,
 		ContactID:    "emma",
 	})
@@ -240,11 +241,11 @@ func TestGetContactCurrentSizes_OneCurrentPerSizeType(t *testing.T) {
 
 // GetContactSizeHistory returns only the requested size type, oldest first.
 func TestGetContactSizeHistory_FiltersBySizeTypeChronologically(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 
 	// Insert out of chronological order to prove the facade sorts.
-	september := createFootwearRecord(t, "33", "EU", "2025-09-10")
-	march := createFootwearRecord(t, "31", "EU", "2025-03-15")
+	september := createFootwearRecord(t, ctx, "33", "EU", "2025-09-10")
+	march := createFootwearRecord(t, ctx, "31", "EU", "2025-03-15")
 
 	time.Sleep(time.Millisecond)
 	hat := newCreateRequest("emma")
@@ -252,9 +253,9 @@ func TestGetContactSizeHistory_FiltersBySizeTypeChronologically(t *testing.T) {
 	hat.Value = "52"
 	hat.System = "cm"
 	hat.EffectiveDate = "2025-01-10"
-	mustCreateSizeRecord(t, hat)
+	mustCreateSizeRecord(t, ctx, hat)
 
-	history, err := GetContactSizeHistory(userCtx(testUserID), GetContactSizeHistoryRequest{
+	history, err := GetContactSizeHistory(userCtx(ctx, testUserID), GetContactSizeHistoryRequest{
 		GetContactSizesRequest: GetContactSizesRequest{
 			SpaceRequest: hat.SpaceRequest,
 			ContactID:    "emma",
@@ -275,12 +276,12 @@ func TestGetContactSizeHistory_FiltersBySizeTypeChronologically(t *testing.T) {
 
 // GetContactSizeHistory breaks same-effective-date ties by createdAt ascending.
 func TestGetContactSizeHistory_SameDateTiesOrderedByCreatedAt(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 
-	first := createFootwearRecord(t, "33", "EU", "2026-05-01")
-	second := createFootwearRecord(t, "34", "EU", "2026-05-01")
+	first := createFootwearRecord(t, ctx, "33", "EU", "2026-05-01")
+	second := createFootwearRecord(t, ctx, "34", "EU", "2026-05-01")
 
-	history, err := GetContactSizeHistory(userCtx(testUserID), GetContactSizeHistoryRequest{
+	history, err := GetContactSizeHistory(userCtx(ctx, testUserID), GetContactSizeHistoryRequest{
 		GetContactSizesRequest: GetContactSizesRequest{
 			SpaceRequest: newCreateRequest("emma").SpaceRequest,
 			ContactID:    "emma",
@@ -301,13 +302,13 @@ func TestGetContactSizeHistory_SameDateTiesOrderedByCreatedAt(t *testing.T) {
 
 // Verifies: sizeus#ac:non-member-rejected (history + current-value read paths).
 func TestSizeHistoryReads_NonMemberRejectedWithZeroData(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
 	fixTodayAt(t, fixedToday)
-	createFootwearRecord(t, "33", "EU", "2026-06-01")
+	createFootwearRecord(t, ctx, "33", "EU", "2026-06-01")
 
 	spaceRequest := newCreateRequest("emma").SpaceRequest
 
-	history, err := GetContactSizeHistory(userCtx(nonMemberUserID), GetContactSizeHistoryRequest{
+	history, err := GetContactSizeHistory(userCtx(ctx, nonMemberUserID), GetContactSizeHistoryRequest{
 		GetContactSizesRequest: GetContactSizesRequest{SpaceRequest: spaceRequest, ContactID: "emma"},
 		SizeTypeID:             "footwear",
 	})
@@ -318,7 +319,7 @@ func TestSizeHistoryReads_NonMemberRejectedWithZeroData(t *testing.T) {
 		t.Errorf("non-member received %d history records, want 0", len(history.Records))
 	}
 
-	current, err := GetContactCurrentSizes(userCtx(nonMemberUserID), GetContactSizesRequest{
+	current, err := GetContactCurrentSizes(userCtx(ctx, nonMemberUserID), GetContactSizesRequest{
 		SpaceRequest: spaceRequest, ContactID: "emma",
 	})
 	if !errors.Is(err, facade.ErrUnauthorized) {
@@ -330,8 +331,8 @@ func TestSizeHistoryReads_NonMemberRejectedWithZeroData(t *testing.T) {
 }
 
 func TestGetContactSizeHistory_ValidatesRequest(t *testing.T) {
-	newTestDBWithSpace(t, testSpaceID, testUserID)
-	if _, err := GetContactSizeHistory(userCtx(testUserID), GetContactSizeHistoryRequest{
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	if _, err := GetContactSizeHistory(userCtx(ctx, testUserID), GetContactSizeHistoryRequest{
 		GetContactSizesRequest: GetContactSizesRequest{
 			SpaceRequest: newCreateRequest("emma").SpaceRequest,
 			ContactID:    "emma",
