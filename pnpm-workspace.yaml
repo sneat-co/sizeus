@@ -1,14 +1,55 @@
 packages:
   - 'apps/*'
   - 'libs/**'
-# Force a single copy of the space-* framework packages. Transitive @sneat peers
-# (assetus/contactus extensions) pull older 0.9/0.19 copies, so ModuleSpaceItemService
-# resolves to two different versions and the SizeusServiceWithSpaceItem intersection
-# stops matching the SpaceItemPageBaseComponent constructor (TS2345). Pin to 0.22.1.
+# Force a single copy of every framework package the extensions share.
+#
+# The split @sneat extensions (ext-assetus-components, mod-assetus-core,
+# extension-calendarius-contract, extension-contactus-contract) peer-depend on
+# OLDER @sneat/* and @angular/* releases than this app does. Without an override
+# pnpm keeps both copies, and TypeScript treats two physically distinct copies of
+# the same package as unrelated nominal types — so SpaceType from @sneat/core
+# 0.22.1 is "not assignable" to SpaceType from 0.24.0 (TS2345), and likewise for
+# HttpParams across two @angular/common copies.
+#
+# Pinning only the space-* packages was not enough: they sit on top of
+# @sneat/api and @sneat/core, so those fractured underneath and reintroduced the
+# same error one layer down. Every shared package has to land on one version, not
+# just the ones named in the error you happen to be looking at.
 overrides:
+  # @sneat/* framework libraries — all on the version this app depends on.
+  '@sneat/api': 0.24.0
+  '@sneat/app': 0.24.0
+  '@sneat/auth-core': 0.24.0
+  '@sneat/auth-models': 0.24.0
+  '@sneat/auth-ui': 0.24.0
+  '@sneat/components': 0.24.0
+  '@sneat/core': 0.24.0
+  '@sneat/data': 0.24.0
+  '@sneat/datagrid': 0.24.0
+  '@sneat/dto': 0.24.0
+  '@sneat/grid': 0.24.0
+  '@sneat/logging': 0.24.0
   '@sneat/space-components': 0.24.0
-  '@sneat/space-services': 0.24.0
   '@sneat/space-models': 0.24.0
+  '@sneat/space-services': 0.24.0
+  '@sneat/ui': 0.24.0
+  '@sneat/wizard': 0.24.0
+  # @angular/* runtime packages — the older extension peers pull 21.2.9, which
+  # fractures HttpParams and friends against this app's 21.2.19.
+  '@angular/animations': 21.2.19
+  '@angular/common': 21.2.19
+  '@angular/compiler': 21.2.19
+  '@angular/core': 21.2.19
+  '@angular/forms': 21.2.19
+  '@angular/platform-browser': 21.2.19
+  '@angular/router': 21.2.19
+  # Ionic fractures the same way, and less obviously: with two Ionic versions in
+  # the tree pnpm instantiates @sneat/space-services TWICE at the SAME 0.24.0
+  # version — same version, different peer resolution — and ModuleSpaceItemService
+  # from one instance is not assignable to the other. Deduping the version alone
+  # is not enough; the peers have to agree too.
+  '@ionic/angular': 8.8.16
+  '@ionic/core': 8.8.16
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true

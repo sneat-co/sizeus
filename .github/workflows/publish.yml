@@ -14,6 +14,11 @@ jobs:
     with:
       working-directory: .
       ref: ${{ inputs.ref }}
-      build-command: pnpm nx run-many -t build -p ext-sizeus-contract ext-sizeus-shared ext-sizeus-internal
+      # ext-sizeus-runtime is the only publishable Nx project. This previously
+      # named ext-sizeus-contract / ext-sizeus-shared / ext-sizeus-internal, none
+      # of which have existed since the 2026-07-14 contract/runtime refactor — so
+      # a publish would have failed on an unknown project. It went unnoticed
+      # because this workflow is workflow_dispatch-only and had not been run since.
+      build-command: pnpm nx run-many -t build -p ext-sizeus-runtime
       publish-command: pnpm nx release publish
     secrets: inherit
