@@ -1,0 +1,32 @@
+name: CI
+
+# This repo had NO pull_request-triggered workflow at all: deploy-landings.yml
+# runs only on push to main, and publish.yml is workflow_dispatch only. A "green"
+# PR therefore never meant the code built — nothing checked it. That is how a
+# duplicate-dependency break (two copies of @sneat/core, two of @angular/common,
+# and @sneat/space-services instantiated twice at the same version with different
+# peers) reached main and sat there red.
+#
+# This runs the same targets the deploy does, but before the merge rather than
+# after it, so a broken build fails on the PR instead of on the deploy.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nx:
+    name: lint · test · build
+    # The Nx workspace is the repository root here, not a frontend/ subdirectory.
+    uses: sneat-co/cicd/.github/workflows/nx-ci.yml@main
+    with:
+      working-directory: "."
+      targets: "lint test build"
