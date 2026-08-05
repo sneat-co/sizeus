@@ -6,9 +6,9 @@ packages:
 # resolves to two different versions and the SizeusServiceWithSpaceItem intersection
 # stops matching the SpaceItemPageBaseComponent constructor (TS2345). Pin to 0.22.1.
 overrides:
-  '@sneat/space-components': 0.22.1
-  '@sneat/space-services': 0.22.1
-  '@sneat/space-models': 0.22.1
+  '@sneat/space-components': 0.24.0
+  '@sneat/space-services': 0.24.0
+  '@sneat/space-models': 0.24.0
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
