@@ -50,6 +50,15 @@ overrides:
   # is not enough; the peers have to agree too.
   '@ionic/angular': 8.8.16
   '@ionic/core': 8.8.16
+  # This app's own extension contract package, shared the same way: the root
+  # app and libs/extensions/sizeus/runtime request it with differently-worded
+  # specifiers (an exact pin vs a "^0.0.5 || ^0.0.6" peer range). Without a
+  # pin here pnpm resolved each importer independently and kept BOTH 0.0.5
+  # and 0.0.6 side by side, so the component (built against one copy's
+  # InjectionToken) and the provider (built against the other's) were two
+  # different token identities — Angular DI failed with NG0201: No provider
+  # found for `InjectionToken SizeusApiService`.
+  '@sneat/extension-sizeus-contract': 0.0.6
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true

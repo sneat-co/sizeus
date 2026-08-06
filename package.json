@@ -34,7 +34,7 @@
     "@sneat/extension-calendarius-contract": "0.23.0",
     "@sneat/extension-contactus-contract": "0.12.2",
     "@sneat/extension-sizeus": "workspace:*",
-    "@sneat/extension-sizeus-contract": "^0.0.5",
+    "@sneat/extension-sizeus-contract": "^0.0.6",
     "@sneat/grid": "0.24.0",
     "@sneat/logging": "0.24.0",
     "@sneat/mod-assetus-core": "0.11.0",

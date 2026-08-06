@@ -24,7 +24,7 @@
     "@sneat/space-models": "^0.22.0 || ^0.24.0",
     "@sneat/space-services": "^0.22.0 || ^0.24.0",
     "@sneat/ui": "^0.22.0 || ^0.24.0",
-    "@sneat/extension-sizeus-contract": "^0.0.5"
+    "@sneat/extension-sizeus-contract": "^0.0.5 || ^0.0.6"
   },
   "sideEffects": false
 }
