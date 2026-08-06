@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sizeus/backend/dbo4sizeus"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dto4spaceus"
 	"github.com/sneat-co/sneat-core-modules/spaceus/facade4spaceus"
@@ -87,8 +88,8 @@ func querySizeRecords(ctx facade.ContextWithUser, request dto4spaceus.SpaceReque
 	if contactID != "" {
 		qb = qb.WhereField("contactID", dal.Equal, contactID)
 	}
-	q := qb.SelectIntoRecord(func() dal.Record {
-		return dal.NewRecordWithIncompleteKey(dbo4sizeus.SizeRecordsCollection, reflect.String, new(dbo4sizeus.SizeRecordDbo))
+	q := qb.SelectIntoRecord(func() record.Record {
+		return record.NewRecordWithIncompleteKey(dbo4sizeus.SizeRecordsCollection, reflect.String, new(dbo4sizeus.SizeRecordDbo))
 	})
 	records, err := dal.ExecuteQueryAndReadAllToRecords(ctx, q, db)
 	if err != nil {
