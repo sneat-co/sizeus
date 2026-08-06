@@ -12,15 +12,15 @@ importers:
         specifier: ^3.2.0
         version: 3.7.3
       '@sneat/extension-sizeus-contract':
-        specifier: ^0.0.4
-        version: 0.0.4(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2)))
+        specifier: ^0.0.6
+        version: 0.0.6(@angular/core@21.2.19(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(rxjs@7.8.2)
       astro:
         specifier: ^7.0.0
         version: 7.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@24.13.2)(rollup@4.62.2)
     devDependencies:
       wrangler:
-        specifier: 4.118.0
-        version: 4.118.0
+        specifier: 4.119.0
+        version: 4.119.0
 
 packages:
 
@@ -31,11 +31,11 @@ packages:
       '@angular/core': 22.0.6
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/core@22.0.6':
-    resolution: {integrity: sha512-9AYGxmZlJhjLSepZaF/cn1LTC9xRHpUPtXlyyJdauTb4f77X/P0kVdmADztgF1Qy5oMd1V9UKebAe81gmqOH2g==}
-    engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
+  '@angular/core@21.2.19':
+    resolution: {integrity: sha512-PVoXD1kBexOJLkFzKx2zBY/0oZJXGru0eGn2hu0q5n3vkZlYsR1yRolfGenK1gZE48Qibiw/ttg/X/pAIPEZGg==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/compiler': 22.0.6
+      '@angular/compiler': 21.2.19
       rxjs: ^6.5.3 || ^7.4.0
       zone.js: ~0.15.0 || ~0.16.0
     peerDependenciesMeta:
@@ -217,32 +217,32 @@ packages:
       workerd:
         optional: true
 
-  '@cloudflare/workerd-darwin-64@1.20260730.1':
-    resolution: {integrity: sha512-+MBHmPaiTe2KajryW0T24rZvWFxb41hD3d8anNzQqHzft6vSEb18+sp0znSwxgij7ApPhSM1+vhkNg4f3YMguA==}
+  '@cloudflare/workerd-darwin-64@1.20260801.1':
+    resolution: {integrity: sha512-wuJWbXpKvncJi1P0GKS+iYpN5tHdb7JPJJ/+6ZQe8zzovHHVMkLJPNBsgWpqeUhpM3g9qTwEKd2rglNKejuh5A==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [darwin]
 
-  '@cloudflare/workerd-darwin-arm64@1.20260730.1':
-    resolution: {integrity: sha512-SBHKntPkKvNPgaCrTe99xC1CAl8ygJDzlYfK0LbuJ1muKadIw35WnhO0wu894fKBtllsVQdNzDLee+cm0ppLSQ==}
+  '@cloudflare/workerd-darwin-arm64@1.20260801.1':
+    resolution: {integrity: sha512-kwoZiTpnhNrF3+APx84Q/oAqvJ3sU9yefGagwm/ASaH/2W19x0vghkW/r4qCoHCK0WW7EPugZ+aXjgPMRtlq1Q==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [darwin]
 
-  '@cloudflare/workerd-linux-64@1.20260730.1':
-    resolution: {integrity: sha512-ouyPOSMbiKPeSwUJUvxtMcxGAXs2J4aPE4T5ABIYX5ClcQx5j5bbHTmnqOQEY8sAuLTPjH7dY+iB6UI5ISlwwA==}
+  '@cloudflare/workerd-linux-64@1.20260801.1':
+    resolution: {integrity: sha512-r0vAxCZH+Jih9Unm1yoyiByPNWNgawcKciOHDm5Q37ZVGOkKLsT9AtLe3yLSaul76WrKqtf+JP2n0WW32VBLJg==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [linux]
 
-  '@cloudflare/workerd-linux-arm64@1.20260730.1':
-    resolution: {integrity: sha512-YQ+Mi78U3TPdgBPtwq+Sm6rJU+Ihl2y0pjYtuuKkdmUbYzL7oLR6Xqq9wljhasnuCFICssDJaqhMep5WizYoEQ==}
+  '@cloudflare/workerd-linux-arm64@1.20260801.1':
+    resolution: {integrity: sha512-zWgpdZtSozvIgzQNmQiDSF8yEOQJUkRAWNsDXXzAAoy+fCn8YUoSibj3mpFSbZRvbUldeBEaW6SCdC2VEMkhNQ==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [linux]
 
-  '@cloudflare/workerd-windows-64@1.20260730.1':
-    resolution: {integrity: sha512-27fAN+vUECW1oYVc1KOcHYpkL8COM2Uxtxql7TL595kxbjoqS5yckw7NLz7bTf2pALFCZWjqXDjZGJ/xbG4ZKQ==}
+  '@cloudflare/workerd-windows-64@1.20260801.1':
+    resolution: {integrity: sha512-2oQz+Ksu4ji6e/+ZoYX+tWQEcxAii2p7l+iR8kx48W1llMalaufAsmVxTlk+3/vrM7D3/2c0iK448e0UQTcIMg==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
@@ -1046,6 +1046,12 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
+  '@sneat/core@0.22.1':
+    resolution: {integrity: sha512-2/nu7t3Utd4YGo6fF9E4nbTP7wC6LnjEQQvNSfo2AqEhWnjgEeV2fx7V09lKvHH0g3G7R+IsnSnovESozsQ2NA==}
+    peerDependencies:
+      '@angular/common': '>=21.0.0'
+      '@angular/core': '>=21.0.0'
+
   '@sneat/data@0.22.1':
     resolution: {integrity: sha512-It82oclez7m/rq7b214ibhRQCifmeTSvXyFDCGdhI6805/ilNh6xVJ7sYfywarGGWfkUmB9i994+A475WeStoA==}
     peerDependencies:
@@ -1058,11 +1064,21 @@ packages:
       '@angular/common': '>=21.0.0'
       '@angular/core': '>=21.0.0'
 
-  '@sneat/extension-sizeus-contract@0.0.4':
-    resolution: {integrity: sha512-2Xw1bjqsaNFJp8FPRmJEsRJvZ7UnkMATPSliW0lNc19B64Gi1MJSiUEq/AcAjEO14k+2lQfj26wJ0k/lzPK2gQ==}
+  '@sneat/extension-sizeus-contract@0.0.6':
+    resolution: {integrity: sha512-XyHkSi/CjHxviO8NGjn1LWNtE6OIRLhQFjnSdtN/p/gJ8mkS2h1N/RuKm+6doAZ5fDh6mahkcKJb1V7oegmmZg==}
     peerDependencies:
+      '@angular/core': ^21.0.0
+      '@sneat/core': ^0.22.0
       '@sneat/data': ^0.22.0
       '@sneat/dto': ^0.22.0
+      '@sneat/space-models': ^0.22.0
+      rxjs: ^7.0.0
+
+  '@sneat/space-models@0.22.1':
+    resolution: {integrity: sha512-21QAOKZhkkeZQL/xHTVoohTc1Asqb3h/to8sgK+F5xjXp4TeBdUgB4S7jsw5rlo4l91pWDUctlFZZnobn3W3Rg==}
+    peerDependencies:
+      '@angular/common': '>=21.0.0'
+      '@angular/core': '>=21.0.0'
 
   '@speed-highlight/core@1.2.17':
     resolution: {integrity: sha512-Z92FwKpCtfaW1V0jTU/fh3QzYEZN8wDwrzRIBoADCJfn4mJCNcJN/XegifX7BDrQ8/h9Xh/JnbyMchL0FqXrkg==}
@@ -1474,8 +1490,8 @@ packages:
   micromark-util-types@2.0.2:
     resolution: {integrity: sha512-Yw0ECSpJoViF1qTU4DC6NwtC4aWGt1EkzaQB8KPPyCRR8z9TWeV0HbEFGTO+ZY1wB22zmxnJqhPyTpOVCpeHTA==}
 
-  miniflare@5.20260730.0-alpha:
-    resolution: {integrity: sha512-8/dspSXDshP6nSkCpjKO7BYc2qZoYSXm7iM+QxY7qJyJpAB3onnQSaiu0cvKJlfuMGwULl55hG69FJCcCMXU1Q==}
+  miniflare@5.20260801.0-alpha:
+    resolution: {integrity: sha512-AfMrnQbJg81ESsGkGhOkHBtwTqCG+mosR+3GE+qDrhF1I/ieIvgg3ICxNyBvgHBZ3iapy6cysBQHNPykkzrfgw==}
     engines: {node: '>=22.0.0'}
 
   mrmime@2.0.1:
@@ -1867,17 +1883,17 @@ packages:
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
-  workerd@1.20260730.1:
-    resolution: {integrity: sha512-zmfNIjwYSWFY5chGBOjWtH3xAE7p97FTC6vR4Ep98290ho6AeAR/NVcBD274YCLEUYzqm8yxdtZlxMybU8a3jA==}
+  workerd@1.20260801.1:
+    resolution: {integrity: sha512-/g9JGTyqnHtoIscpBHqKD8swE2V4StBs2i69PmLiOhH45OP95jCFICl4F1hKlgN57rqfni5LiCitttoX5OOkVA==}
     engines: {node: '>=16'}
     hasBin: true
 
-  wrangler@4.118.0:
-    resolution: {integrity: sha512-9pkBw/b8zWqGx2S+oLhgHMR1M/4VOE8SynUFABnGWiSFGlcOQ4xiI/B71Xf66RYP2xzngU37IQFPtUruij3lYw==}
+  wrangler@4.119.0:
+    resolution: {integrity: sha512-ookClf+zly4DTc8pBMNrwGQzZKH8IpIYTXkjDw3XS7ZvBQ5mLYH6eOvfD5BEpk3U63zTbv91WRlo1UeRSKXa0g==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
-      '@cloudflare/workers-types': ^5.20260730.1
+      '@cloudflare/workers-types': ^5.20260801.1
     peerDependenciesMeta:
       '@cloudflare/workers-types':
         optional: true
@@ -1919,13 +1935,13 @@ packages:
 
 snapshots:
 
-  '@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 22.0.6(rxjs@7.8.2)
+      '@angular/core': 21.2.19(rxjs@7.8.2)
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/core@22.0.6(rxjs@7.8.2)':
+  '@angular/core@21.2.19(rxjs@7.8.2)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.8.1
@@ -2082,25 +2098,25 @@ snapshots:
 
   '@cloudflare/kv-asset-handler@0.5.0': {}
 
-  '@cloudflare/unenv-preset@2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260730.1)':
+  '@cloudflare/unenv-preset@2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260801.1)':
     dependencies:
       unenv: 2.0.0-rc.24
     optionalDependencies:
-      workerd: 1.20260730.1
+      workerd: 1.20260801.1
 
-  '@cloudflare/workerd-darwin-64@1.20260730.1':
+  '@cloudflare/workerd-darwin-64@1.20260801.1':
     optional: true
 
-  '@cloudflare/workerd-darwin-arm64@1.20260730.1':
+  '@cloudflare/workerd-darwin-arm64@1.20260801.1':
     optional: true
 
-  '@cloudflare/workerd-linux-64@1.20260730.1':
+  '@cloudflare/workerd-linux-64@1.20260801.1':
     optional: true
 
-  '@cloudflare/workerd-linux-arm64@1.20260730.1':
+  '@cloudflare/workerd-linux-arm64@1.20260801.1':
     optional: true
 
-  '@cloudflare/workerd-windows-64@1.20260730.1':
+  '@cloudflare/workerd-windows-64@1.20260801.1':
     optional: true
 
   '@cspotcode/source-map-support@0.8.1':
@@ -2624,22 +2640,38 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2))':
+  '@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 22.0.6(rxjs@7.8.2)
+      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.2.19(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2))':
+  '@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 22.0.6(rxjs@7.8.2)
+      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.2.19(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@sneat/extension-sizeus-contract@0.0.4(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2)))':
+  '@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
     dependencies:
-      '@sneat/data': 0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2))
-      '@sneat/dto': 0.22.1(@angular/common@22.0.6(@angular/core@22.0.6(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.6(rxjs@7.8.2))
+      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.2.19(rxjs@7.8.2)
+      tslib: 2.8.1
+
+  '@sneat/extension-sizeus-contract@0.0.6(@angular/core@21.2.19(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(rxjs@7.8.2)':
+    dependencies:
+      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@sneat/core': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
+      '@sneat/data': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
+      '@sneat/dto': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
+      '@sneat/space-models': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
+      rxjs: 7.8.2
+
+  '@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
+    dependencies:
+      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.2.19(rxjs@7.8.2)
+      tslib: 2.8.1
 
   '@speed-highlight/core@1.2.17': {}
 
@@ -3135,12 +3167,12 @@ snapshots:
 
   micromark-util-types@2.0.2: {}
 
-  miniflare@5.20260730.0-alpha:
+  miniflare@5.20260801.0-alpha:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.2
       undici: 7.28.0
-      workerd: 1.20260730.1
+      workerd: 1.20260801.1
       ws: 8.21.0
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
@@ -3552,24 +3584,24 @@ snapshots:
 
   web-namespaces@2.0.1: {}
 
-  workerd@1.20260730.1:
+  workerd@1.20260801.1:
     optionalDependencies:
-      '@cloudflare/workerd-darwin-64': 1.20260730.1
-      '@cloudflare/workerd-darwin-arm64': 1.20260730.1
-      '@cloudflare/workerd-linux-64': 1.20260730.1
-      '@cloudflare/workerd-linux-arm64': 1.20260730.1
-      '@cloudflare/workerd-windows-64': 1.20260730.1
+      '@cloudflare/workerd-darwin-64': 1.20260801.1
+      '@cloudflare/workerd-darwin-arm64': 1.20260801.1
+      '@cloudflare/workerd-linux-64': 1.20260801.1
+      '@cloudflare/workerd-linux-arm64': 1.20260801.1
+      '@cloudflare/workerd-windows-64': 1.20260801.1
 
-  wrangler@4.118.0:
+  wrangler@4.119.0:
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.0
-      '@cloudflare/unenv-preset': 2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260730.1)
+      '@cloudflare/unenv-preset': 2.16.1(unenv@2.0.0-rc.24)(workerd@1.20260801.1)
       blake3-wasm: 2.1.5
       esbuild: 0.28.1
-      miniflare: 5.20260730.0-alpha
+      miniflare: 5.20260801.0-alpha
       path-to-regexp: 6.3.0
       unenv: 2.0.0-rc.24
-      workerd: 1.20260730.1
+      workerd: 1.20260801.1
     optionalDependencies:
       fsevents: 2.3.3
     transitivePeerDependencies:

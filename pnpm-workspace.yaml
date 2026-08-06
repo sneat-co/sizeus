@@ -34,22 +34,33 @@ overrides:
   '@sneat/space-services': 0.24.0
   '@sneat/ui': 0.24.0
   '@sneat/wizard': 0.24.0
-  # @angular/* runtime packages — the older extension peers pull 21.2.9, which
-  # fractures HttpParams and friends against this app's 21.2.19.
-  '@angular/animations': 21.2.19
-  '@angular/common': 21.2.19
-  '@angular/compiler': 21.2.19
-  '@angular/core': 21.2.19
-  '@angular/forms': 21.2.19
-  '@angular/platform-browser': 21.2.19
-  '@angular/router': 21.2.19
+  # @angular/* runtime packages — the older extension peers declare a looser
+  # (">=21.0.0"/"^21.0.0") range that would otherwise let pnpm keep a second,
+  # older copy, which fractures HttpParams and friends against this app's
+  # 22.1.0.
+  '@angular/animations': 22.1.0
+  '@angular/common': 22.1.0
+  '@angular/compiler': 22.1.0
+  '@angular/core': 22.1.0
+  '@angular/forms': 22.1.0
+  '@angular/platform-browser': 22.1.0
+  '@angular/router': 22.1.0
   # Ionic fractures the same way, and less obviously: with two Ionic versions in
   # the tree pnpm instantiates @sneat/space-services TWICE at the SAME 0.24.0
   # version — same version, different peer resolution — and ModuleSpaceItemService
   # from one instance is not assignable to the other. Deduping the version alone
   # is not enough; the peers have to agree too.
-  '@ionic/angular': 8.8.16
-  '@ionic/core': 8.8.16
+  '@ionic/angular': 8.8.17
+  '@ionic/core': 8.8.17
+  # Same duplicate-instance bug, one layer down: this app depends directly on
+  # ^0.0.6, but until the runtime lib's own peerDependency caught up from
+  # ^0.0.5 it pinned a DIFFERENT physical copy (0.x carets don't range across
+  # patches), so the runtime lib's `inject(SIZEUS_API_SERVICE)` and a test's
+  # `{ provide: SIZEUS_API_SERVICE, ... }` referenced two distinct
+  # InjectionToken objects and DI failed at runtime with NG0201, not just a
+  # TS nominal-type mismatch. Both peerDependency and override must move
+  # together on every bump.
+  '@sneat/extension-sizeus-contract': 0.0.6
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
@@ -64,6 +75,8 @@ allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@sneat/*'
+  - '@ionic/angular@8.8.17'
+  - '@ionic/core@8.8.17'
 onlyBuiltDependencies:
   - '@firebase/util'
   - '@parcel/watcher'

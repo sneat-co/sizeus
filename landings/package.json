@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
-    "@sneat/extension-sizeus-contract": "^0.0.4",
+    "@sneat/extension-sizeus-contract": "^0.0.6",
     "astro": "^7.0.0"
   },
   "devDependencies": {
-    "wrangler": "4.118.0"
+    "wrangler": "4.119.0"
   }
 }
