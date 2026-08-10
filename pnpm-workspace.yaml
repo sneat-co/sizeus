@@ -38,13 +38,13 @@ overrides:
   # (">=21.0.0"/"^21.0.0") range that would otherwise let pnpm keep a second,
   # older copy, which fractures HttpParams and friends against this app's
   # 22.1.0.
-  '@angular/animations': 22.1.0
-  '@angular/common': 22.1.0
-  '@angular/compiler': 22.1.0
-  '@angular/core': 22.1.0
-  '@angular/forms': 22.1.0
-  '@angular/platform-browser': 22.1.0
-  '@angular/router': 22.1.0
+  '@angular/animations': 22.1.1
+  '@angular/common': 22.1.1
+  '@angular/compiler': 22.1.1
+  '@angular/core': 22.1.1
+  '@angular/forms': 22.1.1
+  '@angular/platform-browser': 22.1.1
+  '@angular/router': 22.1.1
   # Ionic fractures the same way, and less obviously: with two Ionic versions in
   # the tree pnpm instantiates @sneat/space-services TWICE at the SAME 0.24.0
   # version — same version, different peer resolution — and ModuleSpaceItemService
