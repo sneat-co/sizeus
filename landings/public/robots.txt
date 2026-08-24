@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sizechart.app/sitemap-index.xml
