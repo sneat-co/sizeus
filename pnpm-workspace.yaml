@@ -74,16 +74,22 @@ overrides:
   # TS nominal-type mismatch. Both peerDependency and override must move
   # together on every bump.
   '@sneat/extension-sizeus-contract': 0.0.6
-  # @angular/fire ships a schematics-only dependency on @angular-devkit/core,
-  # which peer-wants chokidar ^4 while the rest of the toolchain hoists
-  # chokidar@5. pnpm resolves that unmet peer two different ways depending on
-  # which branch of the tree asks first, which forked @angular-devkit/core
-  # (and everything below it, including @sneat/ui) into two runtime
-  # instances — `pnpm why @sneat/ui -r` showed "1 version, 2 instances" and
-  # Angular threw NG0201 for a service provided by one instance and injected
-  # from the other. Pinning chokidar on this one forked edge collapses it
-  # back to a single instance without touching the toolchain's own chokidar@5.
-  '@angular-devkit/core@20.3.33>chokidar': 5.0.0
+  # @angular/fire ships a schematics-only dependency on an older
+  # @angular-devkit/core (20.3.33) and @schematics/angular (20.3.33) — both
+  # below the founder's "no angular < 22" floor — and separately,
+  # @angular-eslint/builder's @angular-devkit/architect pulls in a THIRD,
+  # merely-mismatched @angular-devkit/core (22.1.3, already >=22 but not the
+  # same minor as this toolchain's @angular/build@22.1.5). Pinning all three
+  # packages to the exact @angular/build minor collapses every consumer onto
+  # one instance each, which also incidentally resolves the chokidar@4/
+  # chokidar@5 peer fork that used to require a scoped override (there is now
+  # only one @angular-devkit/core edge for chokidar to fork under) — confirmed
+  # via `pnpm why @angular-devkit/core` showing a single `(chokidar@5.0.0)`
+  # peer-resolved instance after this pin; the chokidar override line itself
+  # is gone and does not need to come back.
+  '@angular-devkit/core': 22.1.5
+  '@angular-devkit/schematics': 22.1.5
+  '@schematics/angular': 22.1.5
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true

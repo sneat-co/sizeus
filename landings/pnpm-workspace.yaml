@@ -1,6 +1,23 @@
 packages:
   - .
 
+# @sneat/extension-sizeus-contract@0.0.6 (latest published version — no newer
+# release exists) declares a capped peer `@angular/core: ^21.0.0`. Every other
+# @sneat/* package it pulls in (@sneat/core, @sneat/data, @sneat/dto,
+# @sneat/space-models, all @0.22.1) declares an UNBOUNDED `>=21.0.0` peer, so
+# they tolerate Angular 22 fine — it's only the contract package's own cap
+# that forces pnpm to settle the whole subtree on @angular/core@21.2.19
+# (`pnpm why @angular/core` showed a single resolved version, 21.2.19, with
+# @angular/common@22.0.6 itself already >=22 but peer-bound to that same
+# 21.2.19 core). This landing page never executes Angular at runtime (astro
+# build only pulls the contract package for types), so overriding just the
+# @angular/core family to the 22.x minor the main sizeus workspace already
+# standardized on (22.1.3) is the minimal fix — confirmed via
+# `pnpm why @angular/core` afterwards showing a single 22.1.3 resolution.
+overrides:
+  '@angular/core': 22.1.3
+  '@angular/common': 22.1.3
+
 allowBuilds:
   esbuild: true
   sharp: true
