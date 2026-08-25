@@ -4,6 +4,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@angular/core': 22.1.3
+  '@angular/common': 22.1.3
+
 importers:
 
   .:
@@ -13,7 +17,7 @@ importers:
         version: 3.7.3
       '@sneat/extension-sizeus-contract':
         specifier: ^0.0.6
-        version: 0.0.6(@angular/core@21.2.19(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(rxjs@7.8.2)
+        version: 0.0.6(@angular/core@22.1.3(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(rxjs@7.8.2)
       astro:
         specifier: ^7.0.0
         version: 7.2.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@24.13.2)
@@ -24,18 +28,18 @@ importers:
 
 packages:
 
-  '@angular/common@22.0.6':
-    resolution: {integrity: sha512-+sC0W0FWGeZ/HKUhueCBX8kXdFQDlStbUSK6WF/32igfNYR/PdUrp2L5bU7q654yjxnMzFWDAB+Uvzv6YI/cQg==}
+  '@angular/common@22.1.3':
+    resolution: {integrity: sha512-QtMkjhiRd0EnmKR50bw3WbCWYTi6CmA72nnSz1BLQPpaLSi2goloCrPPniHz8fP+w2ESrmmlOWxs1Da3COgnQg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      '@angular/core': 22.0.6
+      '@angular/core': 22.1.3
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/core@21.2.19':
-    resolution: {integrity: sha512-PVoXD1kBexOJLkFzKx2zBY/0oZJXGru0eGn2hu0q5n3vkZlYsR1yRolfGenK1gZE48Qibiw/ttg/X/pAIPEZGg==}
-    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+  '@angular/core@22.1.3':
+    resolution: {integrity: sha512-313+Xkf970AmStJE0E/zNJW/9xvDExQG+6TNltBBl+KJsW0q5dffK2w2PQfV4mtTquBqYoeHSRsms4WgjBKL8g==}
+    engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      '@angular/compiler': 21.2.19
+      '@angular/compiler': 22.1.3
       rxjs: ^6.5.3 || ^7.4.0
       zone.js: ~0.15.0 || ~0.16.0
     peerDependenciesMeta:
@@ -1058,25 +1062,25 @@ packages:
   '@sneat/core@0.22.1':
     resolution: {integrity: sha512-2/nu7t3Utd4YGo6fF9E4nbTP7wC6LnjEQQvNSfo2AqEhWnjgEeV2fx7V09lKvHH0g3G7R+IsnSnovESozsQ2NA==}
     peerDependencies:
-      '@angular/common': '>=21.0.0'
-      '@angular/core': '>=21.0.0'
+      '@angular/common': 22.1.3
+      '@angular/core': 22.1.3
 
   '@sneat/data@0.22.1':
     resolution: {integrity: sha512-It82oclez7m/rq7b214ibhRQCifmeTSvXyFDCGdhI6805/ilNh6xVJ7sYfywarGGWfkUmB9i994+A475WeStoA==}
     peerDependencies:
-      '@angular/common': '>=21.0.0'
-      '@angular/core': '>=21.0.0'
+      '@angular/common': 22.1.3
+      '@angular/core': 22.1.3
 
   '@sneat/dto@0.22.1':
     resolution: {integrity: sha512-cKK0nccjHwAJH2TY/tG6GjrVHxYGqynrg+4mVaWTY8UJ6zazyD9KWeRDDgC5JaibRk6h8H9LjzQImq1uTxXzdA==}
     peerDependencies:
-      '@angular/common': '>=21.0.0'
-      '@angular/core': '>=21.0.0'
+      '@angular/common': 22.1.3
+      '@angular/core': 22.1.3
 
   '@sneat/extension-sizeus-contract@0.0.6':
     resolution: {integrity: sha512-XyHkSi/CjHxviO8NGjn1LWNtE6OIRLhQFjnSdtN/p/gJ8mkS2h1N/RuKm+6doAZ5fDh6mahkcKJb1V7oegmmZg==}
     peerDependencies:
-      '@angular/core': ^21.0.0
+      '@angular/core': 22.1.3
       '@sneat/core': ^0.22.0
       '@sneat/data': ^0.22.0
       '@sneat/dto': ^0.22.0
@@ -1086,8 +1090,8 @@ packages:
   '@sneat/space-models@0.22.1':
     resolution: {integrity: sha512-21QAOKZhkkeZQL/xHTVoohTc1Asqb3h/to8sgK+F5xjXp4TeBdUgB4S7jsw5rlo4l91pWDUctlFZZnobn3W3Rg==}
     peerDependencies:
-      '@angular/common': '>=21.0.0'
-      '@angular/core': '>=21.0.0'
+      '@angular/common': 22.1.3
+      '@angular/core': 22.1.3
 
   '@speed-highlight/core@1.2.17':
     resolution: {integrity: sha512-Z92FwKpCtfaW1V0jTU/fh3QzYEZN8wDwrzRIBoADCJfn4mJCNcJN/XegifX7BDrQ8/h9Xh/JnbyMchL0FqXrkg==}
@@ -1941,13 +1945,13 @@ packages:
 
 snapshots:
 
-  '@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@angular/core': 22.1.3(rxjs@7.8.2)
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/core@21.2.19(rxjs@7.8.2)':
+  '@angular/core@22.1.3(rxjs@7.8.2)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.8.1
@@ -2641,37 +2645,37 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
+  '@sneat/core@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@angular/common': 22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.1.3(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
+  '@sneat/data@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@angular/common': 22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.1.3(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
+  '@sneat/dto@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@angular/common': 22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.1.3(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@sneat/extension-sizeus-contract@0.0.6(@angular/core@21.2.19(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2)))(rxjs@7.8.2)':
+  '@sneat/extension-sizeus-contract@0.0.6(@angular/core@22.1.3(rxjs@7.8.2))(@sneat/core@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/data@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/dto@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(@sneat/space-models@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 21.2.19(rxjs@7.8.2)
-      '@sneat/core': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
-      '@sneat/data': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
-      '@sneat/dto': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
-      '@sneat/space-models': 0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))
+      '@angular/core': 22.1.3(rxjs@7.8.2)
+      '@sneat/core': 0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))
+      '@sneat/data': 0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))
+      '@sneat/dto': 0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))
+      '@sneat/space-models': 0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))
       rxjs: 7.8.2
 
-  '@sneat/space-models@0.22.1(@angular/common@22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.19(rxjs@7.8.2))':
+  '@sneat/space-models@0.22.1(@angular/common@22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 22.0.6(@angular/core@21.2.19(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.2.19(rxjs@7.8.2)
+      '@angular/common': 22.1.3(@angular/core@22.1.3(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.1.3(rxjs@7.8.2)
       tslib: 2.8.1
 
   '@speed-highlight/core@1.2.17': {}
