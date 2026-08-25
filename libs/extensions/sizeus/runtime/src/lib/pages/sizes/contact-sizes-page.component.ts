@@ -24,7 +24,7 @@ import {
   IonNote,
   IonTitle,
   IonToolbar,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {
   ISizeRecordItem,
   SIZEUS_API_SERVICE,

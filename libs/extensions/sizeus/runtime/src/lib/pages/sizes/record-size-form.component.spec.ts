@@ -1,6 +1,7 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideIonicAngular } from '@ionic/angular/standalone';
+import { provideIonicAngular } from '@ionic/angular';
 import { FormControl } from '@angular/forms';
 import {
   ICreateSizeRecordRequest,
@@ -47,6 +48,7 @@ describe('RecordSizeFormComponent', () => {
     TestBed.configureTestingModule({
       imports: [RecordSizeFormComponent],
       providers: [
+        provideZonelessChangeDetection(),
         provideRouter([]),
         provideIonicAngular(),
         {

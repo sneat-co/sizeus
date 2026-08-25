@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { getStandardSneatProviders } from '@sneat/app';
 import { sizeusAppEnvironmentConfig } from '../environments/environment';
+import { zonelessTestProviders } from '../testing/zoneless-test-providers';
 import { App } from './app';
 
 describe('App', () => {
@@ -11,6 +12,7 @@ describe('App', () => {
       // App extends BaseAppComponent, which injects auth/analytics/etc., so the
       // real app provider set is required for it to be created.
       providers: [
+        ...zonelessTestProviders,
         ...getStandardSneatProviders(sizeusAppEnvironmentConfig),
         provideRouter([]),
       ],

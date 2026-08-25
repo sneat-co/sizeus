@@ -18,6 +18,7 @@
         "outputPath": "dist/apps/sizeus-app",
         "browser": "apps/sizeus-app/src/main.ts",
         "tsConfig": "apps/sizeus-app/tsconfig.app.json",
+        "polyfills": [],
         "inlineStyleLanguage": "scss",
         "assets": [
           {
@@ -56,6 +57,15 @@
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
+      "options": {
+        // This worktree's Vite prebundle cache resolves through the git
+        // commondir into the canonical clone's .angular/cache, producing
+        // stale JIT-compiler output. Disable prebundling and use a port no
+        // sibling app worktree defaults to (never 4200) so parallel `nx
+        // serve` runs don't collide.
+        "prebundle": false,
+        "port": 4271
+      },
       "configurations": {
         "production": {
           "buildTarget": "sizeus-app:build:production"
@@ -81,7 +91,11 @@
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "sizeus-app:build",
-        "port": 4200,
+        // Dedicated port, distinct from `serve`'s 4271 — never 4200, which
+        // sibling app worktrees default to. Playwright's webServer points
+        // here: a static prod build sidesteps the worktree Vite prebundle
+        // cache bug entirely.
+        "port": 4272,
         "staticFilePath": "dist/apps/sizeus-app/browser",
         "spa": true
       }

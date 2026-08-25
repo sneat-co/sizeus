@@ -4,6 +4,7 @@ import { getStandardSneatProviders } from '@sneat/app';
 import { SneatUserService } from '@sneat/auth-core';
 import { BehaviorSubject } from 'rxjs';
 import { sizeusAppEnvironmentConfig } from '../../environments/environment';
+import { zonelessTestProviders } from '../../testing/zoneless-test-providers';
 import { SizeusHomePageComponent } from './sizeus-home-page.component';
 
 // Renders the home page for an AUTHENTICATED user who HAS spaces, so the
@@ -26,6 +27,7 @@ describe('SizeusHomePageComponent', () => {
     TestBed.configureTestingModule({
       imports: [SizeusHomePageComponent],
       providers: [
+        ...zonelessTestProviders,
         ...getStandardSneatProviders(sizeusAppEnvironmentConfig),
         provideRouter([]),
         // Override after the spread so the card sees a user with spaces.
