@@ -107,8 +107,7 @@
     "verdaccio": "^6.9.2",
     "vite": "8.2.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "4.1.11",
-    "zone.js": "0.16.2"
+    "vitest": "4.1.11"
   },
   "nx": {
     "includedScripts": []
