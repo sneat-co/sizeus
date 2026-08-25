@@ -1,10 +1,11 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRoute,
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { provideIonicAngular } from '@ionic/angular/standalone';
+import { provideIonicAngular } from '@ionic/angular';
 import {
   ICreateSizeRecordRequest,
   ISizeRecordItem,
@@ -80,6 +81,7 @@ describe('ContactSizesPageComponent', () => {
     TestBed.configureTestingModule({
       imports: [ContactSizesPageComponent],
       providers: [
+        provideZonelessChangeDetection(),
         provideRouter([]),
         provideIonicAngular(),
         { provide: SIZEUS_API_SERVICE, useValue: api },

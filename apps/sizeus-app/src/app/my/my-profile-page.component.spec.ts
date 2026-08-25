@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { getStandardSneatProviders } from '@sneat/app';
 import { sizeusAppEnvironmentConfig } from '../../environments/environment';
+import { zonelessTestProviders } from '../../testing/zoneless-test-providers';
 import { MyProfilePageComponent } from './my-profile-page.component';
 
 // Renders the profile page with the app's real provider set so the embedded
@@ -12,6 +13,7 @@ describe('MyProfilePageComponent', () => {
     TestBed.configureTestingModule({
       imports: [MyProfilePageComponent],
       providers: [
+        ...zonelessTestProviders,
         ...getStandardSneatProviders(sizeusAppEnvironmentConfig),
         provideRouter([]),
       ],

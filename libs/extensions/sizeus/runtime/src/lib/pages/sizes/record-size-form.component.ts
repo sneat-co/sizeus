@@ -26,7 +26,7 @@ import {
   IonSpinner,
   IonTextarea,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {
   ICreateSizeRecordRequest,
   ISizeRecordItem,

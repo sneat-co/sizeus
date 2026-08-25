@@ -29,7 +29,10 @@ export default [
       // (change-detection-eager) added `changeDetection:
       // ChangeDetectionStrategy.Eager` to app.ts, sizeus-home-page and
       // my-profile-page specifically to PRESERVE their pre-v22 (non-OnPush)
-      // change detection across the major bump. Switching them to OnPush now
+      // change detection across the major bump — `Eager` is Angular 22's
+      // renamed, non-deprecated form of the old CheckAlways/`Default`
+      // strategy (OnPush, not Eager, is what @angular/core's own d.ts now
+      // documents as "enabled by default"). Switching them to OnPush now
       // would be a behavior change needing its own review, not a drive-by
       // lint fix — tracked for a later pass.
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',

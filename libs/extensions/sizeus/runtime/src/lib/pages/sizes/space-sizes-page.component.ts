@@ -16,7 +16,6 @@ import {
   IonCheckbox,
   IonContent,
   IonHeader,
-  IonIcon,
   IonInput,
   IonItem,
   IonItemDivider,
@@ -25,7 +24,7 @@ import {
   IonTitle,
   IonToolbar,
   ViewWillEnter,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {
   ISizeRecordItem,
   SIZEUS_API_SERVICE,
@@ -59,7 +58,6 @@ import { buildKitSheetCsv, kitSheetCsvFilename } from './kit-sheet-csv';
     IonCheckbox,
     IonContent,
     IonHeader,
-    IonIcon,
     IonInput,
     IonItem,
     IonItemDivider,
