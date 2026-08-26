@@ -7,6 +7,11 @@ on:
         description: Git ref (branch or tag) to publish from (default - the default branch)
         required: false
         default: ""
+      dry_run:
+        description: Dry run (resolves and prints the publish plan, does not actually publish)
+        required: false
+        type: boolean
+        default: true
 
 jobs:
   publish:
@@ -20,5 +25,5 @@ jobs:
       # a publish would have failed on an unknown project. It went unnoticed
       # because this workflow is workflow_dispatch-only and had not been run since.
       build-command: pnpm nx run-many -t build -p ext-sizeus-runtime
-      publish-command: pnpm nx release publish
+      publish-command: pnpm nx release publish${{ inputs.dry_run && ' --dry-run' || '' }}
     secrets: inherit
