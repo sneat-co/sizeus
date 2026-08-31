@@ -24,7 +24,7 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAgeExclude:
-  - '@sneat/extension-sizeus-contract@0.0.4'
+  - '@sneat/extension-sizeus-contract@0.0.4 || 0.0.8'
 
 onlyBuiltDependencies:
   - esbuild
