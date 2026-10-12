@@ -16,6 +16,8 @@ packages:
 # same error one layer down. Every shared package has to land on one version, not
 # just the ones named in the error you happen to be looking at.
 overrides:
+  'undici@7': ^7.29.1
+  'undici@8': ^8.11.2
   '@angular/platform-server': 22.1.3
   '@angular/platform-browser-dynamic': 22.1.3
   '@sneat/api-firebase-auth': 0.27.8
