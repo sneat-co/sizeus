@@ -29,7 +29,6 @@ overrides:
   '@sneat/extension-calendarius-shared': 0.27.2
   '@sneat/space-nav-ionic': 0.27.8
   '@sneat/space-nav-router': 0.27.8
-  # @sneat/* framework libraries — all on the version this app depends on.
   '@sneat/api': 0.27.8
   '@sneat/app': 0.27.8
   '@sneat/auth-core': 0.27.8
@@ -47,10 +46,6 @@ overrides:
   '@sneat/space-services': 0.27.8
   '@sneat/ui': 0.27.8
   '@sneat/wizard': 0.27.8
-  # @angular/* runtime packages — the older extension peers declare a looser
-  # (">=21.0.0"/"^21.0.0") range that would otherwise let pnpm keep a second,
-  # older copy, which fractures HttpParams and friends against this app's
-  # 22.1.0.
   '@angular/animations': 22.1.3
   '@angular/common': 22.1.3
   '@angular/compiler': 22.1.3
@@ -58,39 +53,13 @@ overrides:
   '@angular/forms': 22.1.3
   '@angular/platform-browser': 22.1.3
   '@angular/router': 22.1.3
-  # Ionic fractures the same way, and less obviously: with two Ionic versions in
-  # the tree pnpm instantiates @sneat/space-services TWICE at the SAME 0.24.0
-  # version — same version, different peer resolution — and ModuleSpaceItemService
-  # from one instance is not assignable to the other. Deduping the version alone
-  # is not enough; the peers have to agree too.
   '@ionic/angular': 9.0.0
   '@ionic/core': 9.0.0
-  # Same duplicate-instance bug, one layer down: this app depends directly on
-  # ^0.0.6, but until the runtime lib's own peerDependency caught up from
-  # ^0.0.5 it pinned a DIFFERENT physical copy (0.x carets don't range across
-  # patches), so the runtime lib's `inject(SIZEUS_API_SERVICE)` and a test's
-  # `{ provide: SIZEUS_API_SERVICE, ... }` referenced two distinct
-  # InjectionToken objects and DI failed at runtime with NG0201, not just a
-  # TS nominal-type mismatch. Both peerDependency and override must move
-  # together on every bump.
   '@sneat/extension-sizeus-contract': 0.0.9
-  # Historically @angular/fire shipped a schematics-only dependency on an
-  # older @angular-devkit/core (20.3.33) and @schematics/angular (20.3.33) —
-  # both below the founder's "no angular < 22" floor. @angular/fire is gone
-  # (sneat-libs 0.27.0 dropped it fleet-wide), but @angular-eslint/builder's
-  # @angular-devkit/architect still pulls in a separate, merely-mismatched
-  # @angular-devkit/core (22.1.3, already >=22 but not the same minor as this
-  # toolchain's @angular/build@22.1.5), so the pin stays. Pinning all three
-  # packages to the exact @angular/build minor collapses every consumer onto
-  # one instance each, which also incidentally resolves the chokidar@4/
-  # chokidar@5 peer fork that used to require a scoped override (there is now
-  # only one @angular-devkit/core edge for chokidar to fork under) — confirmed
-  # via `pnpm why @angular-devkit/core` showing a single `(chokidar@5.0.0)`
-  # peer-resolved instance after this pin; the chokidar override line itself
-  # is gone and does not need to come back.
   '@angular-devkit/core': 22.1.5
   '@angular-devkit/schematics': 22.1.5
   '@schematics/angular': 22.1.5
+  js-yaml: ">=4.3.2"
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
