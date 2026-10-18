@@ -113,3 +113,13 @@ func TestSizeusSpaceDbo_Validate(t *testing.T) {
 		t.Errorf("empty module entry failed validation: %v", err)
 	}
 }
+
+func TestSizeRecordsCollectionRef(t *testing.T) {
+	col := SizeRecordsCollectionRef("space1")
+	if col.Name() != SizeRecordsCollection {
+		t.Errorf("col.Name() = %v, want %v", col.Name(), SizeRecordsCollection)
+	}
+	if col.Parent() == nil {
+		t.Error("col.Parent() is nil")
+	}
+}

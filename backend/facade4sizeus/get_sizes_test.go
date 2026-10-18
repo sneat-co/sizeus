@@ -1,9 +1,12 @@
 package facade4sizeus
 
 import (
+	"context"
 	"errors"
 	"testing"
 
+	"github.com/dal-go/dalgo/dal"
+	"github.com/sneat-co/sneat-core-modules/spaceus/dto4spaceus"
 	"github.com/sneat-co/sneat-go-core/facade"
 )
 
@@ -117,5 +120,52 @@ func TestGetContactSizes_ValidatesRequest(t *testing.T) {
 		SpaceRequest: newCreateRequest("emma").SpaceRequest,
 	}); err == nil {
 		t.Error("expected a validation error for missing contactID")
+	}
+}
+
+func TestGetContactSizes_ValidatesSpaceRequest(t *testing.T) {
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	if _, err := GetContactSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
+		SpaceRequest: dto4spaceus.SpaceRequest{SpaceID: ""},
+		ContactID:    "emma",
+	}); err == nil {
+		t.Error("expected a validation error for missing spaceID")
+	}
+}
+
+func TestGetSpaceSizes_ValidatesSpaceRequest(t *testing.T) {
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	if _, err := GetSpaceSizes(userCtx(ctx, testUserID), GetSpaceSizesRequest{
+		SpaceRequest: dto4spaceus.SpaceRequest{SpaceID: ""},
+	}); err == nil {
+		t.Error("expected a validation error for missing spaceID")
+	}
+}
+
+func TestQuerySizeRecords_DBProviderError(t *testing.T) {
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	errCtx := facade.WithSneatDBProvider(ctx, func(context.Context) (dal.DB, error) {
+		return nil, errors.New("simulated db provider error")
+	})
+	if _, err := querySizeRecords(userCtx(errCtx, testUserID), dto4spaceus.SpaceRequest{SpaceID: testSpaceID}, ""); err == nil {
+		t.Error("expected db provider error, got nil")
+	}
+}
+
+type mockQueryErrorDB struct {
+	dal.DB
+}
+
+func (m mockQueryErrorDB) ExecuteQueryToRecordsReader(ctx context.Context, query dal.Query) (dal.RecordsReader, error) {
+	return nil, errors.New("simulated query error")
+}
+
+func TestQuerySizeRecords_ExecuteQueryError(t *testing.T) {
+	ctx, memDB := newTestDBWithSpace(t, testSpaceID, testUserID)
+	wrappedDB := mockQueryErrorDB{DB: memDB}
+	wrappedCtx := facade.WithSneatDB(ctx, wrappedDB)
+
+	if _, err := GetSpaceSizes(userCtx(wrappedCtx, testUserID), GetSpaceSizesRequest{SpaceRequest: dto4spaceus.SpaceRequest{SpaceID: testSpaceID}}); err == nil {
+		t.Error("expected query error, got nil")
 	}
 }
