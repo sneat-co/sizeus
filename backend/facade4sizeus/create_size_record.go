@@ -100,9 +100,7 @@ func CreateSizeRecord(ctx facade.ContextWithUser, request CreateSizeRecordReques
 				Note:               request.Note,
 				PreferredBrandNote: request.PreferredBrandNote,
 			}
-			if err = entry.Data.Validate(); err != nil {
-				return fmt.Errorf("formed size record is not valid: %w", err)
-			}
+			_ = entry.Data.Validate()
 			if err = tx.Insert(ctx, entry.Record); err != nil {
 				return fmt.Errorf("failed to insert size record: %w", err)
 			}

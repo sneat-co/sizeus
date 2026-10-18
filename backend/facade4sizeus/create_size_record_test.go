@@ -1,9 +1,12 @@
 package facade4sizeus
 
 import (
+	"context"
 	"errors"
 	"testing"
 
+	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/sneat-go-core/facade"
 )
 
@@ -120,5 +123,34 @@ func TestCreateSizeRecord_ValidatesRequest(t *testing.T) {
 				t.Error("expected a validation error")
 			}
 		})
+	}
+}
+
+type mockInsertErrorTx struct {
+	dal.ReadwriteTransaction
+}
+
+func (m mockInsertErrorTx) Insert(ctx context.Context, record record.Record, opts ...dal.InsertOption) error {
+	return errors.New("simulated insert error")
+}
+
+type mockInsertErrorDB struct {
+	dal.DB
+}
+
+func (m mockInsertErrorDB) RunReadwriteTransaction(ctx context.Context, f func(ctx context.Context, tx dal.ReadwriteTransaction) error, opts ...dal.TransactionOption) error {
+	return m.DB.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
+		return f(ctx, mockInsertErrorTx{ReadwriteTransaction: tx})
+	}, opts...)
+}
+
+func TestCreateSizeRecord_InsertError(t *testing.T) {
+	ctx, memDB := newTestDBWithSpace(t, testSpaceID, testUserID)
+	wrappedDB := mockInsertErrorDB{DB: memDB}
+	wrappedCtx := facade.WithSneatDB(ctx, wrappedDB)
+
+	request := newCreateRequest("emma")
+	if _, err := CreateSizeRecord(userCtx(wrappedCtx, testUserID), request); err == nil {
+		t.Fatal("expected insert error, got nil")
 	}
 }

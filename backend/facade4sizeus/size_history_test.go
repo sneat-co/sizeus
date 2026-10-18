@@ -340,4 +340,53 @@ func TestGetContactSizeHistory_ValidatesRequest(t *testing.T) {
 	}); err == nil {
 		t.Error("expected a validation error for missing sizeTypeID")
 	}
+
+	if _, err := GetContactSizeHistory(userCtx(ctx, testUserID), GetContactSizeHistoryRequest{
+		GetContactSizesRequest: GetContactSizesRequest{
+			SpaceRequest: newCreateRequest("emma").SpaceRequest,
+			ContactID:    "",
+		},
+		SizeTypeID: "footwear",
+	}); err == nil {
+		t.Error("expected a validation error for missing contactID")
+	}
+}
+
+func TestGetContactSizeHistory_QueryError(t *testing.T) {
+	ctx, memDB := newTestDBWithSpace(t, testSpaceID, testUserID)
+	wrappedDB := mockQueryErrorDB{DB: memDB}
+	wrappedCtx := facade.WithSneatDB(ctx, wrappedDB)
+
+	if _, err := GetContactSizeHistory(userCtx(wrappedCtx, testUserID), GetContactSizeHistoryRequest{
+		GetContactSizesRequest: GetContactSizesRequest{
+			SpaceRequest: newCreateRequest("emma").SpaceRequest,
+			ContactID:    "emma",
+		},
+		SizeTypeID: "footwear",
+	}); err == nil {
+		t.Error("expected query error, got nil")
+	}
+}
+
+func TestGetContactCurrentSizes_ValidatesRequest(t *testing.T) {
+	ctx, _ := newTestDBWithSpace(t, testSpaceID, testUserID)
+	if _, err := GetContactCurrentSizes(userCtx(ctx, testUserID), GetContactSizesRequest{
+		SpaceRequest: newCreateRequest("emma").SpaceRequest,
+		ContactID:    "",
+	}); err == nil {
+		t.Error("expected a validation error for missing contactID")
+	}
+}
+
+func TestGetContactCurrentSizes_QueryError(t *testing.T) {
+	ctx, memDB := newTestDBWithSpace(t, testSpaceID, testUserID)
+	wrappedDB := mockQueryErrorDB{DB: memDB}
+	wrappedCtx := facade.WithSneatDB(ctx, wrappedDB)
+
+	if _, err := GetContactCurrentSizes(userCtx(wrappedCtx, testUserID), GetContactSizesRequest{
+		SpaceRequest: newCreateRequest("emma").SpaceRequest,
+		ContactID:    "emma",
+	}); err == nil {
+		t.Error("expected query error, got nil")
+	}
 }
