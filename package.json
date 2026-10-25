@@ -32,6 +32,7 @@
     "@sneat/ext-assetus-components": "0.11.0",
     "@sneat/extension-calendarius-contract": "0.27.8",
     "@sneat/extension-contactus-contract": "0.12.11",
+    "@sneat/extension-media-contract": "0.1.1",
     "@sneat/extension-sizeus": "workspace:*",
     "@sneat/extension-sizeus-contract": "0.0.9",
     "@sneat/grid": "0.27.41",
