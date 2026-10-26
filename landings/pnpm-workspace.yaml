@@ -15,7 +15,7 @@ packages:
 # standardized on (22.1.3) is the minimal fix — confirmed via
 # `pnpm why @angular/core` afterwards showing a single 22.1.3 resolution.
 overrides:
-  'js-yaml@4': ^4.3.2
+  'js-yaml@4': ^5.0.0
   'svgo@4': ^4.1.0
   'undici@7': ^7.29.1
   'undici@8': ^8.11.2
