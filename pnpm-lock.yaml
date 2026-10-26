@@ -402,7 +402,7 @@ importers:
         specifier: 0.0.9
         version: 0.0.9(61543edbbd1dd0b4392aa6d7505e8a1b)
       '@sneat/random':
-        specifier: ^0.0.4
+        specifier: 0.0.4
         version: 0.0.4(@angular/common@22.1.3(@angular/core@22.1.3(@angular/compiler@22.1.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.1.3(@angular/compiler@22.1.3)(rxjs@7.8.2))
       '@sneat/space-components':
         specifier: 0.27.8

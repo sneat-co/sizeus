@@ -46,9 +46,6 @@
         "watch": false,
         "runnerConfig": "libs/extensions/sizeus/runtime/vitest.config.ts"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     }
   }
 }
