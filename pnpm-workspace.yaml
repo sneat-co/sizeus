@@ -17,7 +17,7 @@ packages:
 # just the ones named in the error you happen to be looking at.
 overrides:
   'js-yaml@3': ^5.0.0
-  'js-yaml@4': ^4.3.2
+  'js-yaml@4': ^5.0.0
   'svgo@4': ^4.1.0
   'undici@7': ^7.29.1
   'undici@8': ^8.11.2
