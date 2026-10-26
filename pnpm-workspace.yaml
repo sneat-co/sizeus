@@ -16,7 +16,7 @@ packages:
 # same error one layer down. Every shared package has to land on one version, not
 # just the ones named in the error you happen to be looking at.
 overrides:
-  'js-yaml@3': ^3.15.2
+  'js-yaml@3': ^5.0.0
   'js-yaml@4': ^4.3.2
   'svgo@4': ^4.1.0
   'undici@7': ^7.29.1
