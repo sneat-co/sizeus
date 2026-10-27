@@ -30,6 +30,7 @@ overrides:
   '@sneat/app-public': 0.27.45
   '@sneat/core-public': 0.27.45
   '@sneat/extension-calendarius-contract': 0.27.8
+  '@sneat/extension-media-contract': 0.1.1
   '@sneat/extension-calendarius-internal': 0.27.2
   '@sneat/extension-calendarius-shared': 0.27.2
   '@sneat/space-nav-ionic': 0.27.45
