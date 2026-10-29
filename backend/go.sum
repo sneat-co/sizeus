@@ -58,12 +58,16 @@ github.com/sneat-co/sneat-core-modules v0.104.5 h1:Ejn3iYNATHDVJuB0VXi37VoDLyX6v
 github.com/sneat-co/sneat-core-modules v0.104.5/go.mod h1:MK2lerl05uJkYvRiKuy+SKCrLb/Fb9x6McNSC8Q+OQA=
 github.com/sneat-co/sneat-core-modules v0.104.7 h1:falmJVFIDjs8kas0L+i5WOecBAW2OQxs0IFlZcVm83s=
 github.com/sneat-co/sneat-core-modules v0.104.7/go.mod h1:MK2lerl05uJkYvRiKuy+SKCrLb/Fb9x6McNSC8Q+OQA=
+github.com/sneat-co/sneat-core-modules v0.107.0 h1:NfrLA03XEgVZ91GCvmfMfIUliR9W1jntFa1hh0BubQI=
+github.com/sneat-co/sneat-core-modules v0.107.0/go.mod h1:MK2lerl05uJkYvRiKuy+SKCrLb/Fb9x6McNSC8Q+OQA=
 github.com/sneat-co/sneat-ext-contracts/contactus v0.12.12 h1:NdMmVsNo3HZ8aYTHgFZhZlD1aYE7LgglrzzFTa8942M=
 github.com/sneat-co/sneat-ext-contracts/contactus v0.12.12/go.mod h1:Wz8hTMTrB06/TseQvlplzSS95rIH7Q44uOyQ+VCY6wA=
 github.com/sneat-co/sneat-ext-contracts/media v0.1.2 h1:xskxD0M5c3yiA/GPr12he3XJDbYogjOuB7yB0GDc1FI=
 github.com/sneat-co/sneat-ext-contracts/media v0.1.2/go.mod h1:h9Oe1tfafplZzHu8JhDNmyHkKKiYSP77qKPH6TAFj9k=
 github.com/sneat-co/sneat-go-core v0.72.3 h1:3/ekF/CFgaf0B/kuZWqVa8+o48WZXcMexXCAsEHHwNE=
 github.com/sneat-co/sneat-go-core v0.72.3/go.mod h1:jrmhT0s23CtEYd2+054X/O9YNUzQMnFOHO5kQHZUbxs=
+github.com/sneat-co/sneat-go-core v0.73.3 h1:zY0D/Q/vXBUgEMsMKcaZDzTlH/bCeuq5ZzxN48dkth4=
+github.com/sneat-co/sneat-go-core v0.73.3/go.mod h1:jrmhT0s23CtEYd2+054X/O9YNUzQMnFOHO5kQHZUbxs=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/testify v1.5.1/go.mod h1:5W2xD1RspED5o8YsWQXVCued0rvSQ+mT+I5cxcmMvtA=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
