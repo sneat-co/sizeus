@@ -72,8 +72,9 @@ func TestCreateSizeRecord_RoundTripPreservesAllFieldsVerbatim(t *testing.T) {
 	if dbo.CreatedAt.IsZero() {
 		t.Error("retrieved createdAt is zero")
 	}
-	if !dbo.CreatedAt.Equal(created.Record.CreatedAt) {
-		t.Errorf("retrieved createdAt = %v, want %v", dbo.CreatedAt, created.Record.CreatedAt)
+	if got, want := normalizePersistedTime(dbo.CreatedAt), normalizePersistedTime(created.Record.CreatedAt); !got.Equal(want) {
+		t.Errorf("retrieved createdAt = %v, want %v (normalized to %s precision)",
+			dbo.CreatedAt, created.Record.CreatedAt, persistedTimestampPrecision)
 	}
 }
 

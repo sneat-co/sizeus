@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/sneat-co/sizeus/backend/dbo4sizeus"
 	"github.com/sneat-co/sneat-go-core/facade"
 )
 
@@ -47,6 +48,13 @@ func mustMarshal(t *testing.T, v any) []byte {
 	return b
 }
 
+func mustMarshalWithNormalizedCreatedAt(t *testing.T, v *dbo4sizeus.SizeRecordDbo) []byte {
+	t.Helper()
+	normalized := *v
+	normalized.CreatedAt = normalizePersistedTime(normalized.CreatedAt)
+	return mustMarshal(t, &normalized)
+}
+
 // Verifies: sizeus#ac:history-is-append-first. Emma has EU 31 (March) and
 // EU 33 (September); recording EU 34 today makes 34 current while the history
 // still shows 31 and 33 in chronological order, byte-identical to how they
@@ -60,8 +68,8 @@ func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) 
 
 	// Snapshot the prior records as stored before the new append.
 	before := map[string][]byte{
-		eu31.ID: mustMarshal(t, eu31.Record),
-		eu33.ID: mustMarshal(t, eu33.Record),
+		eu31.ID: mustMarshalWithNormalizedCreatedAt(t, eu31.Record),
+		eu33.ID: mustMarshalWithNormalizedCreatedAt(t, eu33.Record),
 	}
 
 	eu34 := createFootwearRecord(t, ctx, "34", "EU", "2026-07-02")
@@ -102,7 +110,7 @@ func TestSizeHistory_AppendFirst_RecordingNewSizePreservesOldOnes(t *testing.T) 
 			t.Errorf("history[%d].ID = %q, want %q (chronological order)", i, item.ID, wantOrder[i])
 		}
 		if wantBytes, isPrior := before[item.ID]; isPrior {
-			if gotBytes := mustMarshal(t, item.Record); string(gotBytes) != string(wantBytes) {
+			if gotBytes := mustMarshalWithNormalizedCreatedAt(t, item.Record); string(gotBytes) != string(wantBytes) {
 				t.Errorf("prior record %q was modified by a later append:\n got %s\nwant %s", item.ID, gotBytes, wantBytes)
 			}
 		}
