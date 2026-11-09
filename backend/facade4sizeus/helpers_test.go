@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/dal-go/dalgo/dal"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dbo4spaceus"
 	"github.com/sneat-co/sneat-core-modules/spaceus/dto4spaceus"
 	"github.com/sneat-co/sneat-go-core/coretypes"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/sneat-go-core/models/dbmodels"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 )
 
 // testUserID is the default acting user (a member of the seeded Space).
@@ -22,6 +22,12 @@ const nonMemberUserID = "intruder"
 
 // testSpaceID is the family Space used by the facade tests.
 const testSpaceID coretypes.SpaceID = "space1"
+
+const persistedTimestampPrecision = time.Microsecond
+
+func normalizePersistedTime(ts time.Time) time.Time {
+	return ts.UTC().Truncate(persistedTimestampPrecision)
+}
 
 // newTestDBWithSpace builds an in-memory dalgo DB seeded with a single family
 // Space record (members = userIDs), wires facade.GetSneatDB to it, and returns
