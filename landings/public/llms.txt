@@ -1,0 +1,7 @@
+# SizeChart
+
+SizeChart records clothing and shoe sizes for a family or team and publishes size conversion charts.
+
+- Home: https://sizechart.app/
+- Tech stack: https://sizechart.app/about/tech-stack/
+- Size charts: https://sizechart.app/en/size-charts/

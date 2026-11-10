@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "How SizeChart is built — tech stack";
+const description = "The tools behind SizeChart's size charts, shared people model, and web app, with a clear view of what is running today.";
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: title,
+  description,
+  url: pageUrl,
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", Astro.site).toString() },
+      { "@type": "ListItem", position: 2, name: "Tech stack", item: pageUrl },
+    ],
+  },
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="container page">
+    <nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Tech stack</span></nav>
+    <p class="eyebrow">Behind SizeChart</p>
+    <h1>How SizeChart is built</h1>
+    <p class="lead">A tech stack is the set of tools used to build and run a product. SizeChart keeps clothing and shoe sizes for people in a family or team, and offers public EU, UK, and US size conversion charts.</p>
+
+    <section aria-labelledby="website">
+      <h2 id="website">This website</h2>
+      <p>The public pages and conversion charts are built with <a href="https://astro.build/">Astro</a>. They are generated as static pages, then served with the signed-in app from a Cloudflare Worker. The chart pages use the same size definitions as the SizeChart extension, so the public reference and app speak the same language.</p>
+    </section>
+
+    <section aria-labelledby="product">
+      <h2 id="product">The product</h2>
+      <p>The app is built with Angular and Ionic in an Nx workspace. It uses shared Sneat platform sign-in and people in a Space. A TypeScript contract defines the size types and records used by the app. The current app binds an in-memory size service; the Go and Firestore-backed service exists in the project but is not yet connected to this app build.</p>
+      <p>Conversion hints are shown beside the recorded size. They do not replace the value a person entered, which matters when sizing differs between brands and regions.</p>
+    </section>
+
+    <section aria-labelledby="tools">
+      <h2 id="tools">Our tools used here</h2>
+      <p>The <a href="https://sneat.co/about/tech-stack/">Sneat platform</a> supplies the shared account and Space model. SizeChart's extension contract lets the landing charts and app use the same size vocabulary. We list only tools that this repository actually uses.</p>
+    </section>
+
+    <section aria-labelledby="related">
+      <h2 id="related">Related projects</h2>
+      <p>Explore the <a href="https://sneat.app/">Sneat app</a>, where SizeChart is designed to work alongside other tools for a shared Space.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { max-width: 800px; padding-block: var(--space-4) var(--space-5); }
+  .breadcrumb { display: flex; gap: .6rem; align-items: center; margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: .9rem; }
+  .lead { font-size: 1.15rem; color: var(--color-text); }
+  section { padding-block: var(--space-3); border-top: 1px solid var(--color-border); }
+  section p:last-child { margin-bottom: 0; }
+</style>
