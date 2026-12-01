@@ -5,12 +5,12 @@ go 1.27.0
 toolchain go1.27.4
 
 require (
-	github.com/dal-go/dalgo v0.104.1
+	github.com/dal-go/dalgo v0.104.2
 	github.com/dal-go/record v0.1.5
 	github.com/sneat-co/sneat-core-modules v0.135.3
-	github.com/sneat-co/sneat-go-core v0.87.0
+	github.com/sneat-co/sneat-go-core v0.87.2
 	github.com/strongo/random v0.0.3
-	github.com/strongo/strongoapp v0.31.74
+	github.com/strongo/strongoapp v0.31.75
 	github.com/strongo/validation v0.0.19
 )
 
