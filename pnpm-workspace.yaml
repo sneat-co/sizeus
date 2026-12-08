@@ -21,8 +21,8 @@ overrides:
   'svgo@4': ^4.1.0
   'undici@7': ^8.0.0
   'undici@8': ^8.11.2
-  '@angular/platform-server': 22.3.0
-  '@angular/platform-browser-dynamic': 22.3.0
+  '@angular/platform-server': 22.3.2
+  '@angular/platform-browser-dynamic': 22.3.2
   '@sneat/api-firebase-auth': 0.27.54
   '@sneat/api-public': 0.27.54
   '@sneat/app-auth': 0.27.54
@@ -57,20 +57,20 @@ overrides:
   # (">=21.0.0"/"^21.0.0") range that would otherwise let pnpm keep a second,
   # older copy, which fractures HttpParams and friends against this app's
   # 22.1.0.
-  '@angular/animations': 22.3.0
-  '@angular/common': 22.3.0
-  '@angular/compiler': 22.3.0
-  '@angular/core': 22.3.0
-  '@angular/forms': 22.3.0
-  '@angular/platform-browser': 22.3.0
-  '@angular/router': 22.3.0
+  '@angular/animations': 22.3.2
+  '@angular/common': 22.3.2
+  '@angular/compiler': 22.3.2
+  '@angular/core': 22.3.2
+  '@angular/forms': 22.3.2
+  '@angular/platform-browser': 22.3.2
+  '@angular/router': 22.3.2
   # Ionic fractures the same way, and less obviously: with two Ionic versions in
   # the tree pnpm instantiates @sneat/space-services TWICE at the SAME 0.24.0
   # version — same version, different peer resolution — and ModuleSpaceItemService
   # from one instance is not assignable to the other. Deduping the version alone
   # is not enough; the peers have to agree too.
-  '@ionic/angular': 9.0.14
-  '@ionic/core': 9.0.14
+  '@ionic/angular': 9.0.15
+  '@ionic/core': 9.0.15
   # Same duplicate-instance bug, one layer down: this app depends directly on
   # ^0.0.6, but until the runtime lib's own peerDependency caught up from
   # ^0.0.5 it pinned a DIFFERENT physical copy (0.x carets don't range across
