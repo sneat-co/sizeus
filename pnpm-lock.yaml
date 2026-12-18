@@ -18,7 +18,7 @@ overrides:
   '@sneat/app-ionic': 0.27.64
   '@sneat/app-public': 0.27.64
   '@sneat/core-public': 0.27.64
-  '@sneat/extension-calendarius-contract': 0.30.0
+  '@sneat/extension-calendarius-contract': 0.31.0
   '@sneat/extension-media-contract': 0.1.1
   '@sneat/extension-calendarius-internal': 0.27.2
   '@sneat/extension-calendarius-shared': 0.27.2
@@ -135,8 +135,8 @@ importers:
         specifier: 0.11.0
         version: 0.11.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ionic/angular@9.0.15(82f365b1cc41757d4d30682a265a3f31))
       '@sneat/extension-calendarius-contract':
-        specifier: 0.30.0
-        version: 0.30.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 0.31.0
+        version: 0.31.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@sneat/extension-contactus-contract':
         specifier: 0.12.13
         version: 0.12.13(b43cdba19f592529bfc5d804c689202c)
@@ -4667,8 +4667,8 @@ packages:
       '@angular/core': 22.3.2
       '@ionic/angular': 9.0.15
 
-  '@sneat/extension-calendarius-contract@0.30.0':
-    resolution: {integrity: sha512-uukpmfUNzQm9z1Hpj8qmkDG63nu+unlxV2sX7LeEcKBMZVbs+WA5eMYrG7Rz7e6k8Qj3wv9ua6RS6jFs5NwxAg==}
+  '@sneat/extension-calendarius-contract@0.31.0':
+    resolution: {integrity: sha512-m9baJN5On1pYVrxe4sxSznoCg4S6kClqpAg7cuD37ZrHTK34BzhOQVwpANQdKACl0/kxk9EoVv4VjYu+7egW+Q==}
     peerDependencies:
       '@angular/common': 22.3.2
       '@angular/core': 22.3.2
@@ -14161,7 +14161,7 @@ snapshots:
       '@ionic/angular': 9.0.15(82f365b1cc41757d4d30682a265a3f31)
       tslib: 2.8.1
 
-  '@sneat/extension-calendarius-contract@0.30.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@sneat/extension-calendarius-contract@0.31.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
